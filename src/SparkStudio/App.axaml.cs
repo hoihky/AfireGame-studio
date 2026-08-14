@@ -6,6 +6,7 @@ using SkyUI.Core;
 using SkyUI.Core.Theming;
 using SkyUI.Themes.Sky;
 using SparkStudio.Application;
+using SparkStudio.Engine;
 using SparkStudio.ViewModels;
 
 namespace SparkStudio;
@@ -23,9 +24,11 @@ public partial class App : Avalonia.Application
     {
         var services = new ServiceCollection();
         services.AddSparkStudioApplication();
-        services.AddSparkEngine();
+        services.AddSparkEngine(useNativeHost: true);
         services.AddSingleton<MainWindowViewModel>();
         Services = services.BuildServiceProvider();
+
+        _ = Services.GetRequiredService<ISparkEngineSession>().ConnectAsync();
 
         SkyTheme.Apply(this, new SkyThemeOptions
         {

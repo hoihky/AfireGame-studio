@@ -19,6 +19,7 @@ A **C# Avalonia** game editor for **2D and 3D** games using the [Spark](https://
 ## Prerequisites
 
 - .NET 10 SDK
+- CMake 3.28+ (`brew install cmake` on macOS)
 - Sibling repos: `../spark`, `../skyui`, `../lightmapper`, `../lightmediator`
 
 ## Build and run
@@ -30,12 +31,13 @@ dotnet run --project src/SparkStudio/SparkStudio.csproj
 
 Use **2D / 3D** toolbar buttons to switch workspace mode (demo hierarchy changes). **Open sample project** creates a temp `project.spark`.
 
-## Native host (stub)
+## Native host
 
 ```bash
-cmake -S native -B native/build -DSPARK_ROOT=../spark
-cmake --build native/build
+./build-native-host.sh
 ```
+
+This builds `native/build/SparkStudio.NativeHost.dylib` (stub until SparkEngine is linked). The app copies it to output when present.
 
 ## Spark as DLL
 

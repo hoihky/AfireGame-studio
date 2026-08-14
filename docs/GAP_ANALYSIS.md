@@ -20,7 +20,7 @@ What each dependency provides versus what **Spark Studio** (2D + 3D Avalonia edi
 | **LightMapper** | Inspector/hierarchy DTO mapping | Assembly-local; no polymorphic component maps |
 | **LightMediator** | Commands, notifications, undo middleware | No built-in undo stack |
 
-**Highest-risk gap:** Vulkan viewport embedding in Avalonia for **both** orthographic 2D and perspective 3D views.
+**Highest-risk gap:** Vulkan viewport embedding in Avalonia for **both** orthographic 2D and perspective 3D views. Detailed phased plan: [ROADMAP_CSHARP_AND_VIEWPORT.md](./ROADMAP_CSHARP_AND_VIEWPORT.md).
 
 ---
 
@@ -180,4 +180,5 @@ No change from 2D-only analysis — still fit for DTO mapping.
 ## Related
 
 - [ROADMAP.md](./ROADMAP.md)
+- [ROADMAP_CSHARP_AND_VIEWPORT.md](./ROADMAP_CSHARP_AND_VIEWPORT.md) — C# API layers + Vulkan viewport embedding (Tracks A & B)
 - Spark: `docs/SPARK_EDITOR_PLAN.md`, `docs/GUI_EDITOR_ROADMAP.md`, `docs/SCENE_AND_RENDERING_GAPS.md`

@@ -10,6 +10,7 @@ using SparkStudio.Contracts.Projects;
 using SparkStudio.Contracts.Selection;
 using SparkStudio.Core.Hierarchy;
 using SparkStudio.Core.Projects;
+using SparkStudio.Engine;
 
 namespace SparkStudio.ViewModels;
 
@@ -17,17 +18,20 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
 {
     private readonly IMediator _mediator;
     private readonly HierarchyService _hierarchy;
+    private readonly ISparkEngineSession _engineSession;
 
     private string _statusText = "Ready";
     private string _projectTitle = "No project";
     private string? _selectedEntityId;
     private EditorWorkspaceMode _workspaceMode = EditorWorkspaceMode.ThreeD;
 
-    public MainWindowViewModel(IMediator mediator, HierarchyService hierarchy)
+    public MainWindowViewModel(IMediator mediator, HierarchyService hierarchy, ISparkEngineSession engineSession)
     {
         _mediator = mediator;
         _hierarchy = hierarchy;
+        _engineSession = engineSession;
         HierarchyNodes = new ObservableCollection<HierarchyNodeDto>();
+        StatusText = _engineSession.StatusMessage;
         RefreshHierarchy();
     }
 

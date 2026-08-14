@@ -17,6 +17,11 @@ target_include_directories(SparkStudio.NativeHost
 
 target_compile_definitions(SparkStudio.NativeHost PRIVATE SPARKSTUDIO_HOST_EXPORTS)
 
+set_target_properties(SparkStudio.NativeHost PROPERTIES
+    OUTPUT_NAME SparkStudio.NativeHost
+    PREFIX ""
+)
+
 if(SPARK_ROOT)
     message(STATUS "SPARK_ROOT=${SPARK_ROOT} — wire SparkEngine link in a follow-up change.")
     # Example once Spark is built shared:

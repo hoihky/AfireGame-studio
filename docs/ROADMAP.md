@@ -6,6 +6,8 @@ A **C# Avalonia** game editor for **2D and 3D** games built on the [Spark](https
 
 > **Naming:** This product is **Spark Studio** (managed Avalonia editor). Spark's in-engine C++ executable remains **SparkEditor** — complementary, not replaced.
 
+> **Critical path:** The two engine gaps blocking Studio — **C# API** and **Vulkan viewport embedding** — are detailed in [ROADMAP_CSHARP_AND_VIEWPORT.md](./ROADMAP_CSHARP_AND_VIEWPORT.md) (Tracks A & B).
+
 ---
 
 ## 1. Product vision
@@ -244,4 +246,5 @@ Mode switches: viewport controller, add-component menu filter, gizmo behavior, n
 ## Related
 
 - [GAP_ANALYSIS.md](./GAP_ANALYSIS.md)
+- [ROADMAP_CSHARP_AND_VIEWPORT.md](./ROADMAP_CSHARP_AND_VIEWPORT.md) — C# API + Vulkan viewport phased plan
 - [ARCHITECTURE.md](./ARCHITECTURE.md)

@@ -27,12 +27,11 @@ public static class DependencyInjection
         return services;
     }
 
-    public static IServiceCollection AddSparkEngine(this IServiceCollection services, bool useNativeHost = false)
+    public static IServiceCollection AddSparkEngine(this IServiceCollection services, bool useNativeHost = true)
     {
-        if (useNativeHost)
+        if (useNativeHost && NativeHostLibrary.IsAvailable)
         {
-            // NativeSparkEngineSession will be implemented when SparkStudio.NativeHost is built.
-            services.AddSingleton<ISparkEngineSession, NullSparkEngineSession>();
+            services.AddSingleton<ISparkEngineSession, NativeSparkEngineSession>();
         }
         else
         {
