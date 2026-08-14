@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>SparkStudio.Engine</RootNamespace>
+    <AssemblyName>SparkStudio.Engine</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <SparkBindingsProject>$(SparkRoot)/scripting/bindings/generated/Spark.Bindings/Spark.Bindings.csproj</SparkBindingsProject>
+    <SparkBindingsAvailable>false</SparkBindingsAvailable>
+    <SparkBindingsAvailable Condition="Exists('$(SparkBindingsProject)')">true</SparkBindingsAvailable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SparkStudio.Contracts\SparkStudio.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(SparkBindingsAvailable)' == 'true'">
+    <ProjectReference Include="$(SparkBindingsProject)" />
+    <Compile Remove="Stubs/**" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <AvaloniaVersion>12.1.1</AvaloniaVersion>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <SkyUiRoot>$(MSBuildThisFileDirectory)../skyui/src</SkyUiRoot>
+    <LightMapperRoot>$(MSBuildThisFileDirectory)../lightmapper/src</LightMapperRoot>
+    <LightMediatorRoot>$(MSBuildThisFileDirectory)../lightmediator/src</LightMediatorRoot>
+    <SparkRoot>$(MSBuildThisFileDirectory)../spark</SparkRoot>
+  </PropertyGroup>
+</Project>

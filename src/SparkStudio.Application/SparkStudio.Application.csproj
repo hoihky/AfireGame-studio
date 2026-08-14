@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>SparkStudio.Application</RootNamespace>
+    <AssemblyName>SparkStudio.Application</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(LightMediatorRoot)/LightMediator/LightMediator.csproj" />
+    <ProjectReference Include="..\SparkStudio.Contracts\SparkStudio.Contracts.csproj" />
+    <ProjectReference Include="..\SparkStudio.Core\SparkStudio.Core.csproj" />
+    <ProjectReference Include="..\SparkStudio.Engine\SparkStudio.Engine.csproj" />
+  </ItemGroup>
+</Project>

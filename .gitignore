@@ -1,0 +1,58 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE / editors
+.idea/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+# .NET
+bin/
+obj/
+out/
+artifacts/
+*.dll
+*.exe
+*.pdb
+*.cache
+project.lock.json
+project.fragment.lock.json
+*.nuget.props
+*.nuget.targets
+
+# Rider
+*.sln.iml
+
+# Avalonia
+*.axaml.cs.bak
+
+# Native / CMake
+native/build/
+native/out/
+cmake-build-*/
+
+# Test / coverage
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# Logs and temp
+*.log
+*.tmp
+*.temp
+*.swp
+*~
+
+# Local env / secrets
+.env
+.env.*
+!.env.example
+
+# User-specific project files
+*.sparkstudio.user
