@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gap analysis · Spark Studio</title>
+  <meta name="description" content="Cross-platform C# Avalonia game editor for 2D and 3D games on the Spark engine">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+    <link rel="stylesheet" href="assets/css/site.css">
+    <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+    
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      
+            <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+            
+      <a href="index.html" class="brand">Spark Studio</a>
+      <nav class="topbar-nav" aria-label="Primary">
+        
+                <a href="index.html">Home</a>
+                
+        <a href="https://github.com/hoihky/spark-studio" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      
+            <div class="search-wrap">
+              <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+            </div>
+            
+    </header>
+
+    
+        <div class="layout">
+          <aside class="sidebar" id="sidebar">
+            <nav class="nav" aria-label="Documentation">
+              <ul class="nav-list">
+                <li class="nav-item depth-0">
+                  <a href="index.html" class="nav-link">Home</a>
+                </li>
+                
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">Home</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="architecture.html" class="nav-link">Architecture</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="roadmap.html" class="nav-link">Development roadmap</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="gap-analysis.html" class="nav-link">Gap analysis</a>
+                            
+                        </li>
+                        
+              </ul>
+            </nav>
+          </aside>
+    
+          <main class="content">
+            <article class="doc">
+              <header class="doc-header">
+                <h1>Gap analysis</h1>
+              </header>
+              <div class="doc-body"><h1 id="gap-analysis-spark-skyui-lightmapper-lightmediator">Gap Analysis — Spark, SkyUI, LightMapper, LightMediator</h1>
+<p>What each dependency provides versus what <strong>Spark Studio</strong> (2D + 3D Avalonia editor) requires.</p>
+<table class="table">
+<thead>
+<tr>
+<th>Repo</th>
+<th>Local path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spark</td>
+<td><code>../spark</code></td>
+</tr>
+<tr>
+<td>SkyUI</td>
+<td><code>../skyui</code></td>
+</tr>
+<tr>
+<td>LightMapper</td>
+<td><code>../lightmapper</code></td>
+</tr>
+<tr>
+<td>LightMediator</td>
+<td><code>../lightmediator</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="executive-summary">Executive summary</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Project</th>
+<th>Fit</th>
+<th>Critical gaps for 2D <strong>and</strong> 3D editor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Spark</strong></td>
+<td>Strong dual runtime: 2D sprites/tilemaps/physics + 3D forward PBR, skinning, terrain</td>
+<td>No managed editor host API; <code>scripting/</code> missing locally; incomplete serialization; no <code>RenderTexture</code>; C++ <code>SparkEditor</code> not reusable from Avalonia</td>
+</tr>
+<tr>
+<td><strong>SkyUI</strong></td>
+<td>Shell, grids, timeline, diagram</td>
+<td>No dock workspace, property grid, 3D viewport chrome, gizmo toolbar icons</td>
+</tr>
+<tr>
+<td><strong>LightMapper</strong></td>
+<td>Inspector/hierarchy DTO mapping</td>
+<td>Assembly-local; no polymorphic component maps</td>
+</tr>
+<tr>
+<td><strong>LightMediator</strong></td>
+<td>Commands, notifications, undo middleware</td>
+<td>No built-in undo stack</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Highest-risk gap:</strong> Vulkan viewport embedding in Avalonia for <strong>both</strong> orthographic 2D and perspective 3D views. Detailed phased plan: <a href="./ROADMAP_CSHARP_AND_VIEWPORT.md">ROADMAP_CSHARP_AND_VIEWPORT.md</a>.</p>
+<hr>
+<h2 id="spark-engine">1. Spark engine</h2>
+<h3 id="what-spark-provides-editor-relevant">1.1 What Spark provides (editor-relevant)</h3>
+<table class="table">
+<thead>
+<tr>
+<th>Area</th>
+<th>2D</th>
+<th>3D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rendering</td>
+<td>Sprites, tilemaps, 2D lights, Y-sort</td>
+<td>Forward PBR, shadows, SSAO, particles</td>
+</tr>
+<tr>
+<td>Camera</td>
+<td><code>Camera2D</code>, <code>Camera2DRig</code></td>
+<td><code>Camera</code>, fly camera, character rig</td>
+</tr>
+<tr>
+<td>Physics</td>
+<td>Rigidbody2D, layers, queries, triggers</td>
+<td>Rigidbody3D, basic colliders, triggers</td>
+</tr>
+<tr>
+<td>Animation</td>
+<td><code>SpriteAnimator</code>, 2D FSM</td>
+<td><code>Animator</code>, skinned glTF</td>
+</tr>
+<tr>
+<td>Authoring prototype</td>
+<td>Platformer demos</td>
+<td><code>SceneEditor3DDemo</code> (pick, gizmo, save)</td>
+</tr>
+<tr>
+<td>Serialization</td>
+<td>Partial <code>spark_scene_v4</code> (~28+/64 kinds)</td>
+<td>Same format — mesh, lights, skinned mesh handlers exist</td>
+</tr>
+<tr>
+<td>Interop</td>
+<td><code>SparkInterop.h</code> — sprite, tilemap, Camera2D, mesh, lights, animator</td>
+<td>Same header</td>
+</tr>
+<tr>
+<td>Shared lib</td>
+<td><code>SPARK_BUILD_ENGINE_SHARED</code> → <code>SparkEngine</code> DLL</td>
+<td>Same</td>
+</tr>
+</tbody>
+</table>
+<h3 id="critical-gaps">1.2 Critical gaps</h3>
+<table class="table">
+<thead>
+<tr>
+<th>Gap</th>
+<th>2D impact</th>
+<th>3D impact</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>scripting/</code> not in local clone</strong></td>
+<td>No C# API</td>
+<td>No C# API</td>
+<td>Sync upstream; run <code>generate-csharp-bindings.sh</code></td>
+</tr>
+<tr>
+<td><strong>No external editor host C API</strong></td>
+<td>Cannot drive engine from Avalonia</td>
+<td>Same</td>
+<td><code>SparkStudio.NativeHost</code> + background thread</td>
+</tr>
+<tr>
+<td><strong>No <code>RenderTexture</code> / readback</strong></td>
+<td>Can't show viewport in Avalonia <code>Image</code></td>
+<td>Same</td>
+<td>Phase 2: child native surface or synced GLFW window</td>
+</tr>
+<tr>
+<td><strong>Tilemap / 2D physics serialization</strong></td>
+<td>Scenes don't round-trip</td>
+<td>—</td>
+<td>Add Spark component handlers</td>
+</tr>
+<tr>
+<td><strong>Incomplete 3D handler coverage</strong></td>
+<td>—</td>
+<td>Terrain, joints, decals, UI canvas missing</td>
+<td>Incremental handlers per <code>SCENE_AND_RENDERING_GAPS.md</code></td>
+</tr>
+<tr>
+<td><strong>No asset database</strong></td>
+<td>Manual folder scan</td>
+<td>Same</td>
+<td><code>SparkStudio</code> project layer (<code>project.spark</code>)</td>
+</tr>
+<tr>
+<td><strong>C++ <code>SparkEditor</code> separate</strong></td>
+<td>Duplicate effort if not coordinated</td>
+<td>Already has 3D gizmo prototype</td>
+<td><strong>Port</strong> <code>SceneEditor3DDemo</code> + <code>EditorApplication</code> patterns into NativeHost, don't fork logic</td>
+</tr>
+<tr>
+<td><strong>C# surface &lt; C++</strong></td>
+<td>Many 2D kinds</td>
+<td>Many 3D kinds</td>
+<td>Expand <code>SparkInterop.h</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="important-gaps-v1-quality">1.3 Important gaps (v1 quality)</h3>
+<table class="table">
+<thead>
+<tr>
+<th>Gap</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>worldViewportScissor</code></td>
+<td>Designed for in-engine C++ dock — needs host cooperation for Avalonia</td>
+</tr>
+<tr>
+<td>Single <code>SceneRenderParams</code> view</td>
+<td>No split 2D UI + 3D game camera preview side-by-side</td>
+</tr>
+<tr>
+<td>No prefab API</td>
+<td>Editor implements file-based prefabs</td>
+</tr>
+<tr>
+<td>GPU pick buffer</td>
+<td>3D has <code>Scene::RaycastPick</code>; 2D uses bounds — acceptable for v1</td>
+</tr>
+<tr>
+<td>Material asset format</td>
+<td>Runtime <code>MaterialComponent</code> only — need <code>.sparkmat</code> convention</td>
+</tr>
+<tr>
+<td>Animation editor deps</td>
+<td>3D timeline blocked on <code>ANIMATION_3D_ROADMAP</code> M1–M3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="recommended-spark-upstream-work-priority">1.4 Recommended Spark upstream work (priority)</h3>
+<table class="table">
+<thead>
+<tr>
+<th>P</th>
+<th>Task</th>
+<th>Unblocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td>Ship <code>scripting/</code> + CI bindings</td>
+<td>Entire Spark Studio</td>
+</tr>
+<tr>
+<td>P0</td>
+<td><code>sparkstudio_host_*</code> / generic editor host C API</td>
+<td>Avalonia embed</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>Tilemap + 2D physics serialization</td>
+<td>2D save/load</td>
+</tr>
+<tr>
+<td>P1</td>
+<td><code>RenderTexture</code> or shared texture handle</td>
+<td>True in-panel viewport</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>Expose <code>SceneEditor3DDemo</code> gizmo service as library API</td>
+<td>3D move gizmo</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>Material + terrain serialization handlers</td>
+<td>3D levels</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>GPU pick id buffer</td>
+<td>Faster 3D selection</td>
+</tr>
+</tbody>
+</table>
+<h3 id="relationship-to-spark-c-sparkeditor">1.5 Relationship to Spark C++ SparkEditor</h3>
+<p>Spark's in-repo <strong>SparkEditor</strong> (<code>spark/editor/</code>, <code>SPARK_BUILD_EDITOR</code>) is a <strong>C++ retained-UI</strong> shell with 3D-first milestones. Spark Studio is the <strong>managed, cross-platform</strong> product editor.</p>
+<table class="table">
+<thead>
+<tr>
+<th>Capability</th>
+<th>C++ SparkEditor</th>
+<th>Spark Studio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UI toolkit</td>
+<td><code>spark/ui</code></td>
+<td>Avalonia + SkyUI</td>
+</tr>
+<tr>
+<td>2D tilemaps</td>
+<td>Not planned in C++ editor M0–M3</td>
+<td><strong>Primary</strong> in Spark Studio M4</td>
+</tr>
+<tr>
+<td>3D gizmos</td>
+<td>Prototype in <code>SceneEditor3DDemo</code></td>
+<td>Port via NativeHost M2</td>
+</tr>
+<tr>
+<td>Target user</td>
+<td>Engine contributors</td>
+<td>Game developers</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommendation:</strong> Share <strong>engine services</strong> (serialization, pick, gizmo math) in <code>spark/editor/</code> or <code>spark/scene/</code> as C++ libraries linked by both hosts — avoid duplicating gizmo/pick code.</p>
+<hr>
+<h2 id="skyui">2. SkyUI</h2>
+<h3 id="useful-today">2.1 Useful today</h3>
+<table class="table">
+<thead>
+<tr>
+<th>Control</th>
+<th>2D use</th>
+<th>3D use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SkyNavigationView</code> / <code>SkyTabView</code></td>
+<td>Scene tabs</td>
+<td>Scene tabs</td>
+</tr>
+<tr>
+<td><code>SkyVirtualDataGrid</code></td>
+<td>Asset list, console</td>
+<td>Asset list, console</td>
+</tr>
+<tr>
+<td><code>FilterEditor</code></td>
+<td>Asset search</td>
+<td>Asset search</td>
+</tr>
+<tr>
+<td><code>VideoTimeline</code></td>
+<td>Sprite animation</td>
+<td>— (3D timeline TBD)</td>
+</tr>
+<tr>
+<td><code>DiagramSurface</code></td>
+<td>Dialogue / AI graphs</td>
+<td>AI FSM, level flow</td>
+</tr>
+<tr>
+<td>Theme system</td>
+<td>Full editor chrome</td>
+<td>Same</td>
+</tr>
+</tbody>
+</table>
+<h3 id="critical-gaps-1">2.2 Critical gaps</h3>
+<table class="table">
+<thead>
+<tr>
+<th>Gap</th>
+<th>Editor need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dock workspace</strong></td>
+<td>Resizable Hierarchy / Viewport / Inspector</td>
+</tr>
+<tr>
+<td><strong>Property grid</strong></td>
+<td>Transform, Material, Sprite, lights</td>
+</tr>
+<tr>
+<td><strong>Virtual tree view</strong></td>
+<td>Deep hierarchies</td>
+</tr>
+<tr>
+<td><strong>Asset thumbnail grid</strong></td>
+<td>Sprites + glTF previews</td>
+</tr>
+<tr>
+<td><strong>Toolbar / gizmo icons</strong></td>
+<td>2D brush, 3D translate/rotate</td>
+</tr>
+<tr>
+<td><strong>Color / gradient picker</strong></td>
+<td>Materials, lights, sprite tint</td>
+</tr>
+</tbody>
+</table>
+<h3 id="skyui-roadmap-alignment">2.3 SkyUI roadmap alignment</h3>
+<table class="table">
+<thead>
+<tr>
+<th>SkyUI phase</th>
+<th>Spark Studio benefit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Essentials: dialogs, nav shell</td>
+<td>M0–M1 editor chrome</td>
+</tr>
+<tr>
+<td><code>SkyPropertyGrid</code></td>
+<td>M3 inspector</td>
+</tr>
+<tr>
+<td><code>SkyVirtualTreeView</code></td>
+<td>M3 hierarchy</td>
+</tr>
+<tr>
+<td>Data grid 2.0</td>
+<td>Asset browser at scale</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="lightmapper">3. LightMapper</h2>
+<p>No change from 2D-only analysis — still fit for DTO mapping.</p>
+<table class="table">
+<thead>
+<tr>
+<th>Gap</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assembly-local pairs</td>
+<td>POCO bridge in <code>SparkStudio.Core</code></td>
+</tr>
+<tr>
+<td>Polymorphic <code>ComponentDto</code> lists</td>
+<td>Per-<code>ComponentKind</code> DTO + factory</td>
+</tr>
+<tr>
+<td>3D adds more component shapes</td>
+<td>One <code>[LightMap]</code> pair per inspector model</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="lightmediator">4. LightMediator</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Gap</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No undo stack</td>
+<td><code>IUndoStack</code> + middleware in <code>SparkStudio.Application</code></td>
+</tr>
+<tr>
+<td>Mode switch should be undoable</td>
+<td><code>SetWorkspaceModeCommand</code> as reversible command (optional)</td>
+</tr>
+<tr>
+<td>Coalescing for drag gizmos</td>
+<td>Middleware for <code>MoveEntityCommand</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>New commands for 2D+3D:</strong></p>
+<ul>
+<li><code>SetWorkspaceModeCommand</code> ✓ (implemented)</li>
+<li>Future: <code>PaintTileCommand</code>, <code>SetMaterialPropertyCommand</code>, <code>MoveEntityCommand</code></li>
+</ul>
+<hr>
+<h2 id="cross-cutting-risks">5. Cross-cutting risks</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Risk</th>
+<th>Severity</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vulkan + Avalonia embed (macOS)</td>
+<td>High</td>
+<td>Affects both modes — same host</td>
+</tr>
+<tr>
+<td>2D/3D mode switch without scene reload</td>
+<td>Medium</td>
+<td>Engine <code>EditorApplication::SetWorkspaceMode</code> pattern exists in Spark docs</td>
+</tr>
+<tr>
+<td>Duplicate editor code (C++ vs C#)</td>
+<td>Medium</td>
+<td>Extract shared pick/gizmo to Spark engine</td>
+</tr>
+<tr>
+<td>Bindings drift</td>
+<td>Medium</td>
+<td>CI: regenerate <code>Native.g.cs</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="ownership-matrix">6. Ownership matrix</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Gap</th>
+<th>Owner</th>
+<th>Spark Studio workaround</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Viewport embed</td>
+<td>Spark</td>
+<td>NativeHost thread</td>
+</tr>
+<tr>
+<td>3D gizmo / pick</td>
+<td>Spark</td>
+<td>Port <code>SceneEditor3DDemo</code></td>
+</tr>
+<tr>
+<td>2D tilemap save</td>
+<td>Spark</td>
+<td>TMX sidecar until handler</td>
+</tr>
+<tr>
+<td>Property grid UI</td>
+<td>SkyUI + Studio</td>
+<td>Custom inspector</td>
+</tr>
+<tr>
+<td>Workspace mode</td>
+<td>Studio ✓</td>
+<td><code>EditorWorkspaceMode</code> enum</td>
+</tr>
+<tr>
+<td>Undo</td>
+<td>Studio</td>
+<td>LightMediator middleware</td>
+</tr>
+<tr>
+<td>Asset DB</td>
+<td>Studio</td>
+<td><code>project.spark</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="roadmap.html">ROADMAP.md</a></li>
+<li><a href="./ROADMAP_CSHARP_AND_VIEWPORT.md">ROADMAP_CSHARP_AND_VIEWPORT.md</a> — C# API layers + Vulkan viewport embedding (Tracks A &amp; B)</li>
+<li>Spark: <code>docs/SPARK_EDITOR_PLAN.md</code>, <code>docs/GUI_EDITOR_ROADMAP.md</code>, <code>docs/SCENE_AND_RENDERING_GAPS.md</code></li>
+</ul>
+</div>
+              <footer class="doc-footer">
+                <p>Spark Studio documentation · <a href="https://github.com/hoihky/spark-studio">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
+              </footer>
+            </article>
+    
+            
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#gap-analysis-spark-skyui-lightmapper-lightmediator">Gap Analysis — Spark, SkyUI, LightMapper, LightMediator</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#executive-summary">Executive summary</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#1-spark-engine">1. Spark engine</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#11-what-spark-provides-editor-relevant">1.1 What Spark provides (editor-relevant)</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#12-critical-gaps">1.2 Critical gaps</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#13-important-gaps-v1-quality">1.3 Important gaps (v1 quality)</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#14-recommended-spark-upstream-work-priority">1.4 Recommended Spark upstream work (priority)</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#15-relationship-to-spark-c-sparkeditor">1.5 Relationship to Spark C++ SparkEditor</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#2-skyui">2. SkyUI</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#21-useful-today">2.1 Useful today</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#22-critical-gaps">2.2 Critical gaps</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#23-skyui-roadmap-alignment">2.3 SkyUI roadmap alignment</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#3-lightmapper">3. LightMapper</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#4-lightmediator">4. LightMediator</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#5-cross-cutting-risks">5. Cross-cutting risks</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#6-ownership-matrix">6. Ownership matrix</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#related">Related</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+          </main>
+        </div>
+        
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

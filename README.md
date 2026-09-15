@@ -12,9 +12,12 @@ A **C# Avalonia** game editor for **2D and 3D** games using the [Spark](https://
 
 | Document | Description |
 |----------|-------------|
+| [docs/index.html](docs/index.html) | **Product introduction** (HTML) |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | **2D + 3D** feature catalog and phased plan |
 | [docs/GAP_ANALYSIS.md](docs/GAP_ANALYSIS.md) | Gaps in Spark, SkyUI, LightMapper, LightMediator |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Solution layout and workspace mode |
+
+Regenerate HTML docs: `./docs/build-docs.sh` (requires sibling [MDWeb](https://github.com/hoihky/MDWeb) repo).
 
 ## Prerequisites
 

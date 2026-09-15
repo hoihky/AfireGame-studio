@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Architecture · Spark Studio</title>
+  <meta name="description" content="Cross-platform C# Avalonia game editor for 2D and 3D games on the Spark engine">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+    <link rel="stylesheet" href="assets/css/site.css">
+    <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+    
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      
+            <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+            
+      <a href="index.html" class="brand">Spark Studio</a>
+      <nav class="topbar-nav" aria-label="Primary">
+        
+                <a href="index.html">Home</a>
+                
+        <a href="https://github.com/hoihky/spark-studio" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      
+            <div class="search-wrap">
+              <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+            </div>
+            
+    </header>
+
+    
+        <div class="layout">
+          <aside class="sidebar" id="sidebar">
+            <nav class="nav" aria-label="Documentation">
+              <ul class="nav-list">
+                <li class="nav-item depth-0">
+                  <a href="index.html" class="nav-link">Home</a>
+                </li>
+                
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">Home</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="architecture.html" class="nav-link">Architecture</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="roadmap.html" class="nav-link">Development roadmap</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="gap-analysis.html" class="nav-link">Gap analysis</a>
+                            
+                        </li>
+                        
+              </ul>
+            </nav>
+          </aside>
+    
+          <main class="content">
+            <article class="doc">
+              <header class="doc-header">
+                <h1>Architecture</h1>
+              </header>
+              <div class="doc-body"><h1 id="architecture">Architecture</h1>
+<h2 id="product-name">Product name</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Name</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Spark Studio</strong></td>
+<td>This repo — Avalonia game editor (2D + 3D)</td>
+</tr>
+<tr>
+<td><strong>SparkEditor</strong></td>
+<td>Spark engine's C++ in-engine editor (separate binary)</td>
+</tr>
+<tr>
+<td><strong>SparkEngine</strong></td>
+<td>Native game engine shared library</td>
+</tr>
+</tbody>
+</table>
+<h2 id="solution-layout">Solution layout</h2>
+<pre><code class="language-text">spark-studio/
+├── SparkStudio.sln
+├── Directory.Build.props
+├── docs/
+├── native/
+│   ├── CMakeLists.txt
+│   ├── include/SparkStudioHost.h
+│   └── SparkStudio.NativeHost/
+└── src/
+    ├── SparkStudio/               # Avalonia executable
+    ├── SparkStudio.ViewModels/
+    ├── SparkStudio.Application/   # LightMediator handlers
+    ├── SparkStudio.Contracts/     # Commands, EditorWorkspaceMode
+    ├── SparkStudio.Core/          # DTOs, LightMapper, EditorProject
+    └── SparkStudio.Engine/        # ISparkEngineSession, native P/Invoke
+</code></pre>
+<h2 id="dependency-rules">Dependency rules</h2>
+<pre><code class="language-text">SparkStudio → ViewModels, Application, Engine, SkyUI.*, Avalonia
+
+SparkStudio.ViewModels → Application, Contracts, Core
+
+SparkStudio.Application → Contracts, Core, Engine, LightMediator
+
+SparkStudio.Core → LightMapper
+
+SparkStudio.Contracts → LightMediator
+
+SparkStudio.Engine → Contracts, Spark.Bindings (optional)
+</code></pre>
+<h2 id="external-references">External references</h2>
+<p>Sibling repositories (clone next to this repo):</p>
+<table class="table">
+<thead>
+<tr>
+<th>Package</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SkyUI</td>
+<td><code>../skyui/src/...</code></td>
+</tr>
+<tr>
+<td>LightMapper</td>
+<td><code>../lightmapper/src/LightMapper/</code></td>
+</tr>
+<tr>
+<td>LightMediator</td>
+<td><code>../lightmediator/src/LightMediator/</code></td>
+</tr>
+<tr>
+<td>Spark.Bindings</td>
+<td><code>../spark/scripting/bindings/generated/Spark.Bindings/</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="workspace-mode-flow">Workspace mode flow</h2>
+<pre><code class="language-text">UI (2D / 3D buttons)
+→ SetWorkspaceModeCommand (LightMediator)
+→ WorkspaceStore + ISparkEngineSession.SetWorkspaceModeAsync
+→ sparkstudio_host_set_workspace_mode (native)
+→ Engine: swap camera, gizmo, component menu filter
+→ WorkspaceModeChangedNotification → refresh hierarchy / toolbar
+</code></pre>
+<h2 id="native-host-api">Native host API</h2>
+<p>See <code>native/include/SparkStudioHost.h</code>:</p>
+<ul>
+<li><code>sparkstudio_host_create</code> / <code>destroy</code></li>
+<li><code>sparkstudio_host_run_frame</code></li>
+<li><code>sparkstudio_host_set_viewport_scissor</code></li>
+<li><code>sparkstudio_host_set_workspace_mode</code> (<code>2D</code> | <code>3D</code>)</li>
+</ul>
+<h2 id="panel-map">Panel map</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Panel</th>
+<th>ViewModel</th>
+<th>Commands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toolbar</td>
+<td><code>MainWindowViewModel</code></td>
+<td><code>SetWorkspaceModeCommand</code></td>
+</tr>
+<tr>
+<td>Hierarchy</td>
+<td>(future) <code>HierarchyViewModel</code></td>
+<td><code>SelectEntity</code>, CRUD</td>
+</tr>
+<tr>
+<td>Inspector</td>
+<td>(future) <code>InspectorViewModel</code></td>
+<td><code>SetComponentProperty</code></td>
+</tr>
+<tr>
+<td>Viewport</td>
+<td>(future) <code>ViewportViewModel</code></td>
+<td><code>PanCamera</code>, <code>PickAt</code>, gizmo moves</td>
+</tr>
+<tr>
+<td>Project</td>
+<td>(future) <code>ProjectBrowserViewModel</code></td>
+<td><code>OpenProject</code>, <code>ImportAsset</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="project-file">Project file</h2>
+<p><code>project.spark</code> (JSON):</p>
+<pre><code class="language-json">{
+  &quot;format&quot;: &quot;spark_project_v1&quot;,
+  &quot;name&quot;: &quot;MyGame&quot;,
+  &quot;mainScene&quot;: &quot;scenes/main.sparkscene&quot;,
+  &quot;assetsRoot&quot;: &quot;assets&quot;
+}
+</code></pre>
+<p>Default asset folders: <code>sprites/</code>, <code>tilesets/</code>, <code>models/</code>, <code>materials/</code>, <code>audio/</code>, <code>scripts/</code>.</p>
+</div>
+              <footer class="doc-footer">
+                <p>Spark Studio documentation · <a href="https://github.com/hoihky/spark-studio">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
+              </footer>
+            </article>
+    
+            
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#architecture">Architecture</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#product-name">Product name</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#solution-layout">Solution layout</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#dependency-rules">Dependency rules</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#external-references">External references</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#workspace-mode-flow">Workspace mode flow</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#native-host-api">Native host API</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#panel-map">Panel map</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#project-file">Project file</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+          </main>
+        </div>
+        
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home · Spark Studio</title>
+  <meta name="description" content="Cross-platform C# Avalonia game editor for 2D and 3D games on the Spark engine">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+    <link rel="stylesheet" href="assets/css/portfolio.css">
+    
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      
+      <a href="index.html" class="brand">Spark Studio</a>
+      <nav class="topbar-nav" aria-label="Primary">
+        
+                <a href="#overview">Overview</a>
+                <a href="#quick-start">Quick start</a>
+                <a href="#architecture">Architecture</a>
+                <a href="#docs">Docs</a>
+                
+        <a href="https://github.com/hoihky/spark-studio" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      
+    </header>
+
+    
+        <main class="portfolio-layout">
+          <div class="portfolio-main doc-body">
+            <div class="hero" id="top">
+  <div class="hero-mark" aria-hidden="true">SS</div>
+  <div class="hero-text">
+    <h1>Spark Studio</h1>
+    <p class="hero-tagline">
+      A cross-platform <strong>C# Avalonia</strong> game editor for <strong>2D and 3D</strong> games
+      built on the <a href="https://github.com/hoihky/spark">Spark</a> engine — one workspace for
+      platformers, top-down games, and 3D action levels without switching tools.
+    </p>
+    <ul class="skill-list" aria-label="Technologies">
+      <li>Avalonia 12</li>
+      <li>.NET 10</li>
+      <li>SkyUI</li>
+      <li>LightMediator</li>
+      <li>2D + 3D</li>
+      <li>MIT</li>
+    </ul>
+    <div class="hero-links">
+      <a href="https://github.com/hoihky/spark-studio" target="_blank" rel="noopener">GitHub repository ↗</a>
+      <a href="#quick-start">Quick start</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#docs">Documentation</a>
+    </div>
+  </div>
+</div>
+<p class="disclaimer">
+  <strong>Disclaimer:</strong> Spark Studio is an experimental, work-in-progress prototype.
+  Features are incomplete, the native viewport is not production-ready, and build steps may change.
+  Not recommended for production game authoring yet.
+</p>
+<h2 id="overview">Overview</h2>
+<p>Spark Studio is the <strong>managed, cross-platform</strong> authoring product for Spark. It complements Spark's
+in-engine C++ <strong>SparkEditor</strong> — same engine services, different UI shell.</p>
+<div class="pillar-grid">
+  <article class="pillar-card"><h3>Unified authoring</h3><p>Switch 2D / 3D workspace mode without changing project file, hierarchy, or asset browser.</p></article>
+  <article class="pillar-card"><h3>Spark-native</h3><p>Scenes map to Spark ECS — sprites, tilemaps, meshes, lights, physics, and animation.</p></article>
+  <article class="pillar-card"><h3>Professional workflow</h3><p>Docked panels, undo/redo, play-in-editor, and asset pipeline on the roadmap toward Godot/Unity entry workflow.</p></article>
+  <article class="pillar-card"><h3>Scripting-ready</h3><p>Game logic in C# (<code>Spark.Scripting</code>) or C++; the editor orchestrates build and play-in-editor.</p></article>
+</div>
+<h2 id="architecture">Architecture</h2>
+<pre><code class="language-text">┌──────────────────────────────────────────────────────────────────────┐
+│  SparkStudio (Avalonia + SkyUI)                                      │
+│  ┌─────────────┬──────────────────────────────┬──────────────────┐   │
+│  │ Hierarchy   │  Scene viewport (2D / 3D)    │  Inspector       │   │
+│  │ Project     │  [Spark Vulkan render]       │  Tilemap / Mat    │   │
+│  │ Console     │                              │  Animation       │   │
+│  └─────────────┴──────────────────────────────┴──────────────────┘   │
+├──────────────────────────────────────────────────────────────────────┤
+│  SparkStudio.Application — LightMediator commands, undo, services     │
+│  SparkStudio.Core — domain DTOs + LightMapper                         │
+├──────────────────────────────────────────────────────────────────────┤
+│  SparkStudio.Engine → Spark.Bindings → SparkInterop (C ABI)          │
+├──────────────────────────────────────────────────────────────────────┤
+│  SparkStudio.NativeHost → SparkEngine (shared library)               │
+└──────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<table class="table">
+<thead>
+<tr>
+<th>Layer</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SparkStudio</strong></td>
+<td>Avalonia executable, SkyUI chrome, docked editor panels</td>
+</tr>
+<tr>
+<td><strong>Application</strong></td>
+<td>LightMediator handlers, project store, selection, workspace mode</td>
+</tr>
+<tr>
+<td><strong>Engine</strong></td>
+<td><code>ISparkEngineSession</code>, native host P/Invoke, optional Spark.Bindings</td>
+</tr>
+<tr>
+<td><strong>NativeHost</strong></td>
+<td><code>sparkstudio_host_*</code> C API — frame loop, viewport scissor, workspace mode</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="architecture.html">Architecture</a> for solution layout, dependency rules, and panel map.</p>
+<h2 id="quick-start">Quick start</h2>
+<p><strong>Prerequisites:</strong> .NET 10 SDK, CMake 3.28+, sibling repos (<code>spark</code>, <code>skyui</code>, <code>lightmapper</code>, <code>lightmediator</code>).</p>
+<pre><code class="language-bash">dotnet build SparkStudio.sln
+dotnet run --project src/SparkStudio/SparkStudio.csproj
+</code></pre>
+<p>Build the native host stub (optional — enables <code>NativeSparkEngineSession</code> when the library is present):</p>
+<pre><code class="language-bash">./build-native-host.sh
+</code></pre>
+<p>Use <strong>2D / 3D</strong> toolbar buttons to switch workspace mode. <strong>Open sample project</strong> creates a temporary <code>project.spark</code>.</p>
+<h2 id="workspace-modes">Workspace modes</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Mode</th>
+<th>Default camera</th>
+<th>Primary tools</th>
+<th>Typical components</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2D</strong></td>
+<td><code>Camera2D</code></td>
+<td>Tile brush, sprite pick, 2D gizmo</td>
+<td>Sprite, Tilemap, Rigidbody2D, SpriteAnimator</td>
+</tr>
+<tr>
+<td><strong>3D</strong></td>
+<td>Fly camera / <code>Camera</code></td>
+<td>Ray pick, translate gizmo</td>
+<td>Mesh, Material, lights, Rigidbody3D, Animator</td>
+</tr>
+</tbody>
+</table>
+<p>Mode switches update the viewport controller, add-component menu filter, gizmo behavior, and new-scene templates — while sharing the same project file, hierarchy, undo stack, and asset browser.</p>
+<h2 id="milestones">Milestones</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Milestone</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>M0</strong></td>
+<td>Shell + 2D/3D mode switch</td>
+</tr>
+<tr>
+<td><strong>M1</strong></td>
+<td>Project open/save</td>
+</tr>
+<tr>
+<td><strong>M2</strong></td>
+<td>Both viewports interactive</td>
+</tr>
+<tr>
+<td><strong>M3</strong></td>
+<td>Full inspector + undo</td>
+</tr>
+<tr>
+<td><strong>M4</strong></td>
+<td>2D tilemaps</td>
+</tr>
+<tr>
+<td><strong>M5</strong></td>
+<td>3D materials + animation basics</td>
+</tr>
+<tr>
+<td><strong>M6</strong></td>
+<td>PIE + export</td>
+</tr>
+</tbody>
+</table>
+<p>Full feature catalog and phased plan: <a href="roadmap.html">Development roadmap</a>.</p>
+<h2 id="docs">Documentation</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Document</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="architecture.html">Architecture</a></td>
+<td>Solution layout, workspace mode flow, native host API</td>
+</tr>
+<tr>
+<td><a href="roadmap.html">Development roadmap</a></td>
+<td>Feature catalog, phases, milestones</td>
+</tr>
+<tr>
+<td><a href="gap-analysis.html">Gap analysis</a></td>
+<td>Spark, SkyUI, LightMapper, LightMediator gaps</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hoihky/spark">Spark engine</a></td>
+<td>C++23 Vulkan game engine</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hoihky/skyui">SkyUI</a></td>
+<td>Avalonia UI library used by the editor shell</td>
+</tr>
+</tbody>
+</table>
+<h2 id="related">Related projects</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Project</th>
+<th>Relationship</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/hoihky/spark">Spark</a></td>
+<td>Game engine runtime (<code>SparkEngine</code> shared library)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hoihky/skyui">SkyUI</a></td>
+<td>Editor UI toolkit</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hoihky/lightmediator">LightMediator</a></td>
+<td>Commands, notifications, undo middleware</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hoihky/lightmapper">LightMapper</a></td>
+<td>DTO mapping for inspector and hierarchy</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hoihky/MDWeb">MDWeb</a></td>
+<td>Static site generator for this documentation</td>
+</tr>
+</tbody>
+</table>
+
+            <footer class="site-footer doc-footer">
+              <p>Spark Studio documentation · <a href="https://github.com/hoihky/spark-studio">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
+            </footer>
+          </div>
+          
+            <aside class="toc" aria-label="On this page">
+              <p class="toc-title">On this page</p>
+              <ul>
+                
+                    <li class="toc-h2">
+                      <a href="#overview">Overview</a>
+                    </li>
+                    
+                    <li class="toc-h2">
+                      <a href="#architecture">Architecture</a>
+                    </li>
+                    
+                    <li class="toc-h2">
+                      <a href="#quick-start">Quick start</a>
+                    </li>
+                    
+                    <li class="toc-h2">
+                      <a href="#workspace-modes">Workspace modes</a>
+                    </li>
+                    
+                    <li class="toc-h2">
+                      <a href="#milestones">Milestones</a>
+                    </li>
+                    
+                    <li class="toc-h2">
+                      <a href="#documentation">Documentation</a>
+                    </li>
+                    
+                    <li class="toc-h2">
+                      <a href="#related-projects">Related projects</a>
+                    </li>
+                    
+              </ul>
+            </aside>
+            
+        </main>
+        
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

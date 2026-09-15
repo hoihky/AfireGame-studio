@@ -56,3 +56,6 @@ coverage/
 
 # User-specific project files
 *.sparkstudio.user
+
+# MDWeb doc build output
+docs/_build/

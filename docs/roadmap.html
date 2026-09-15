@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Development roadmap · Spark Studio</title>
+  <meta name="description" content="Cross-platform C# Avalonia game editor for 2D and 3D games on the Spark engine">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+    <link rel="stylesheet" href="assets/css/site.css">
+    <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+    
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      
+            <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+            
+      <a href="index.html" class="brand">Spark Studio</a>
+      <nav class="topbar-nav" aria-label="Primary">
+        
+                <a href="index.html">Home</a>
+                
+        <a href="https://github.com/hoihky/spark-studio" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      
+            <div class="search-wrap">
+              <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+            </div>
+            
+    </header>
+
+    
+        <div class="layout">
+          <aside class="sidebar" id="sidebar">
+            <nav class="nav" aria-label="Documentation">
+              <ul class="nav-list">
+                <li class="nav-item depth-0">
+                  <a href="index.html" class="nav-link">Home</a>
+                </li>
+                
+                        <li class="nav-item depth-0">
+                          
+                            <a href="index.html" class="nav-link">Home</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="architecture.html" class="nav-link">Architecture</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="roadmap.html" class="nav-link">Development roadmap</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="gap-analysis.html" class="nav-link">Gap analysis</a>
+                            
+                        </li>
+                        
+              </ul>
+            </nav>
+          </aside>
+    
+          <main class="content">
+            <article class="doc">
+              <header class="doc-header">
+                <h1>Development roadmap</h1>
+              </header>
+              <div class="doc-body"><h1 id="spark-studio-features-development-roadmap">Spark Studio — Features &amp; Development Roadmap</h1>
+<p>A <strong>C# Avalonia</strong> game editor for <strong>2D and 3D</strong> games built on the <a href="https://github.com/hoihky/spark">Spark</a> engine. Editor UI uses <a href="https://github.com/hoihky/skyui">SkyUI</a>; application logic uses <a href="https://github.com/hoihky/lightmediator">LightMediator</a> and <a href="https://github.com/hoihky/lightmapper">LightMapper</a>. Spark runs as a <strong>native shared library</strong> (<code>SparkEngine</code> + <code>SparkInterop</code>) hosted by <code>SparkStudio.NativeHost</code>.</p>
+<p><strong>Status:</strong> Draft for review and approval.</p>
+<blockquote class="blockquote">
+<p><strong>Naming:</strong> This product is <strong>Spark Studio</strong> (managed Avalonia editor). Spark's in-engine C++ executable remains <strong>SparkEditor</strong> — complementary, not replaced.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Critical path:</strong> The two engine gaps blocking Studio — <strong>C# API</strong> and <strong>Vulkan viewport embedding</strong> — are detailed in <a href="./ROADMAP_CSHARP_AND_VIEWPORT.md">ROADMAP_CSHARP_AND_VIEWPORT.md</a> (Tracks A &amp; B).</p>
+</blockquote>
+<hr>
+<h2 id="product-vision">1. Product vision</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Goal</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unified authoring</strong></td>
+<td>One editor for 2D platformers, top-down games, and 3D action/FPS — switch workspace mode without changing tools.</td>
+</tr>
+<tr>
+<td><strong>Spark-native</strong></td>
+<td>Scenes map directly to Spark ECS (<code>GameWorld</code>, sprites, tilemaps, meshes, lights, physics, animation).</td>
+</tr>
+<tr>
+<td><strong>Professional workflow</strong></td>
+<td>Docked panels, undo/redo, PIE, asset pipeline — comparable to Godot 4 / Unity entry workflow.</td>
+</tr>
+<tr>
+<td><strong>Scripting-ready</strong></td>
+<td>Game logic in C# (<code>Spark.Scripting</code>) or C++; editor orchestrates build + play-in-editor.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="non-goals-v1">Non-goals (v1)</h3>
+<ul>
+<li>Node-based shader / material graphs.</li>
+<li>Visual scripting.</li>
+<li>Full parity with Unity/Unreal toolchains on day one.</li>
+<li>Replacing Spark's lightweight C++ <code>SparkEditor</code> (can share patterns, not code).</li>
+</ul>
+<hr>
+<h2 id="architecture">2. Architecture</h2>
+<pre><code class="language-text">┌──────────────────────────────────────────────────────────────────────┐
+│  SparkStudio (Avalonia + SkyUI)                                      │
+│  ┌─────────────┬──────────────────────────────┬──────────────────┐   │
+│  │ Hierarchy   │  Scene viewport (2D / 3D)    │  Inspector       │   │
+│  │ Project     │  [Spark Vulkan render]       │  Tilemap / Mat    │   │
+│  │ Console     │                              │  Animation       │   │
+│  └─────────────┴──────────────────────────────┴──────────────────┘   │
+├──────────────────────────────────────────────────────────────────────┤
+│  SparkStudio.Application — LightMediator commands, undo, services     │
+│  SparkStudio.Core — domain DTOs + LightMapper                         │
+├──────────────────────────────────────────────────────────────────────┤
+│  SparkStudio.Engine → Spark.Bindings → SparkInterop (C ABI)          │
+├──────────────────────────────────────────────────────────────────────┤
+│  SparkStudio.NativeHost.dylib → SparkEngine.dylib                    │
+└──────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3 id="workspace-modes">Workspace modes</h3>
+<table class="table">
+<thead>
+<tr>
+<th>Mode</th>
+<th>Default camera</th>
+<th>Primary tools</th>
+<th>Typical components</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2D</strong></td>
+<td><code>Camera2D</code></td>
+<td>Tile brush, sprite pick, 2D gizmo</td>
+<td>Sprite, Tilemap, Rigidbody2D, SpriteAnimator</td>
+</tr>
+<tr>
+<td><strong>3D</strong></td>
+<td>Fly camera / <code>Camera</code></td>
+<td>Ray pick, translate gizmo</td>
+<td>Mesh, Material, lights, Rigidbody3D, Animator</td>
+</tr>
+</tbody>
+</table>
+<p>Mode switches: viewport controller, add-component menu filter, gizmo behavior, new-scene template. <strong>Same</strong> project file, hierarchy, undo stack, and asset browser.</p>
+<hr>
+<h2 id="feature-catalog">3. Feature catalog</h2>
+<h3 id="project-assets-shared">3.1 Project &amp; assets (shared)</h3>
+<table class="table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PRJ-01</td>
+<td>New / open / save <code>project.spark</code></td>
+<td>P0</td>
+</tr>
+<tr>
+<td>PRJ-02</td>
+<td>Asset browser with thumbnails</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>PRJ-03</td>
+<td>Import: PNG, glTF/OBJ, WAV, TMX, Aseprite JSON</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>PRJ-04</td>
+<td>GUID references + <code>.sparkscene</code> / <code>.sparkmat</code> assets</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>PRJ-05</td>
+<td>Export game build (C# + <code>SparkScriptHost</code>)</td>
+<td>P2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="scene-hierarchy-shared">3.2 Scene hierarchy (shared)</h3>
+<table class="table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HIE-01</td>
+<td>Entity tree ↔ <code>GameWorld</code> CRUD</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>HIE-02</td>
+<td>Multi-select, duplicate, reparent</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>HIE-03</td>
+<td>Search by name / component</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>HIE-04</td>
+<td>Prefabs (<code>.sparkprefab</code>)</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="viewport-shared-shell">3.3 Viewport — shared shell</h3>
+<table class="table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VP-01</td>
+<td>Embedded viewport (native host + scissor)</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>VP-02</td>
+<td>Workspace toggle <strong>2D / 3D</strong></td>
+<td>P0</td>
+</tr>
+<tr>
+<td>VP-03</td>
+<td>Selection sync ↔ hierarchy</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>VP-04</td>
+<td>Grid + snap (2D cells / 3D units)</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>VP-05</td>
+<td>Play-in-editor tab</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>VP-06</td>
+<td>Physics / collider debug draw</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="viewport-2d-tools">3.4 Viewport — 2D tools</h3>
+<table class="table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VP2D-01</td>
+<td>Camera2D pan, zoom, pixel-perfect</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>VP2D-02</td>
+<td>Sprite / tile pick</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>VP2D-03</td>
+<td>Move gizmo (2D XY)</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>VP2D-04</td>
+<td>Tilemap paint / erase / fill</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>VP2D-05</td>
+<td>Y-sort / layer overlay preview</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="viewport-3d-tools">3.5 Viewport — 3D tools</h3>
+<table class="table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VP3D-01</td>
+<td>Fly camera (WASD + mouse look)</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>VP3D-02</td>
+<td>Mesh ray pick (<code>Scene::RaycastPick</code>)</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>VP3D-03</td>
+<td>Translate gizmo (port from <code>SceneEditor3DDemo</code>)</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>VP3D-04</td>
+<td>Rotate / scale gizmos</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>VP3D-05</td>
+<td>Light / camera preview helpers</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="inspector-2d-components">3.6 Inspector — 2D components</h3>
+<table class="table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Components</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>INS2D-01</td>
+<td>Transform, Sprite, Camera2D</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>INS2D-02</td>
+<td>Box/CircleCollider2D, Rigidbody2D, layers</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>INS2D-03</td>
+<td>SpriteAnimator, Sprite2DCharacterAnimFsm</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>INS2D-04</td>
+<td>Tilemap, TilemapCollider, autotile</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>INS2D-05</td>
+<td>SpriteLighting2D, SortingGroup</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="inspector-3d-components">3.7 Inspector — 3D components</h3>
+<table class="table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Components</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>INS3D-01</td>
+<td>Transform, Mesh, Material</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>INS3D-02</td>
+<td>Directional / Point / Spot lights</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>INS3D-03</td>
+<td>Camera, Camera rig</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>INS3D-04</td>
+<td>Rigidbody3D, colliders, PhysicsMaterial3D</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>INS3D-05</td>
+<td>SkinnedMesh, Animator</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>INS3D-06</td>
+<td>Terrain, ParticleEmitter, Sky</td>
+<td>P2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="animation-materials">3.8 Animation &amp; materials</h3>
+<table class="table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ANM-01</td>
+<td>2D sprite clip scrubber (<code>VideoTimeline</code> / SkyUI)</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>ANM-02</td>
+<td>3D skeletal timeline (depends on ANIMATION_3D roadmap)</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>MAT-01</td>
+<td>Material inspector (PBR channels, texture slots)</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>MAT-02</td>
+<td>Lit preview sphere / mesh</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="scripting-pie">3.9 Scripting &amp; PIE</h3>
+<table class="table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SCR-01</td>
+<td><code>dotnet build</code> console</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>SCR-02</td>
+<td>Attach C# script component</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>PIE-01</td>
+<td>Play / stop with world snapshot</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="editor-ux">3.10 Editor UX</h3>
+<table class="table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UX-01</td>
+<td>Dock layout persistence</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>UX-02</td>
+<td>Undo / redo (LightMediator middleware)</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>UX-03</td>
+<td>Shortcuts: Save, Undo, Play, Focus viewport</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>UX-04</td>
+<td>New project wizard: Empty / 2D / 3D templates</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="development-roadmap">4. Development roadmap</h2>
+<h3 id="phase-0-foundation-weeks-13-in-progress">Phase 0 — Foundation (weeks 1–3) ✓ in progress</h3>
+<ul>
+<li>SparkStudio solution, SkyUI shell, LightMediator + LightMapper wired</li>
+<li><strong>2D / 3D workspace toggle</strong> (UI + stub hierarchy)</li>
+<li>Native host C ABI stub</li>
+</ul>
+<h3 id="phase-1-project-scene-io-weeks-47">Phase 1 — Project &amp; scene I/O (weeks 4–7)</h3>
+<ul>
+<li><code>project.spark</code> + templates (2D platformer, 3D empty + sun)</li>
+<li>Load/save <code>spark_scene_v4</code> via C# bindings</li>
+<li>Project browser panel</li>
+</ul>
+<h3 id="phase-2-viewport-core-weeks-814">Phase 2 — Viewport core (weeks 8–14)</h3>
+<ul>
+<li>Native host thread + <code>worldViewportScissor</code></li>
+<li><strong>2D:</strong> Camera2D controls, sprite pick</li>
+<li><strong>3D:</strong> Fly camera, mesh pick, translate gizmo (port <code>SceneEditor3DDemo</code>)</li>
+<li>Mode-specific toolbar</li>
+</ul>
+<h3 id="phase-3-inspector-hierarchy-weeks-1519">Phase 3 — Inspector &amp; hierarchy (weeks 15–19)</h3>
+<ul>
+<li>Typed property grid (per-component templates)</li>
+<li>Add/remove component (filtered by workspace mode)</li>
+<li>Undo stack</li>
+</ul>
+<h3 id="phase-4-2d-content-tools-weeks-2025">Phase 4 — 2D content tools (weeks 20–25)</h3>
+<ul>
+<li>Tilemap palette + layers</li>
+<li>TMX import UI</li>
+<li>2D physics debug overlay</li>
+</ul>
+<h3 id="phase-5-3d-content-tools-weeks-2631">Phase 5 — 3D content tools (weeks 26–31)</h3>
+<ul>
+<li>Material editor panel</li>
+<li>3D physics collider authoring</li>
+<li>Skinned mesh + animation scrubber (when Spark animation API ready)</li>
+</ul>
+<h3 id="phase-6-pie-scripting-ship-weeks-3238">Phase 6 — PIE, scripting, ship (weeks 32–38)</h3>
+<ul>
+<li>Play mode, <code>dotnet build</code>, export pipeline</li>
+<li>User guide + CI scene round-trip</li>
+</ul>
+<hr>
+<h2 id="milestones">5. Milestones</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Milestone</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>M0</strong></td>
+<td>Shell + 2D/3D mode switch</td>
+</tr>
+<tr>
+<td><strong>M1</strong></td>
+<td>Project open/save</td>
+</tr>
+<tr>
+<td><strong>M2</strong></td>
+<td>Both viewports interactive</td>
+</tr>
+<tr>
+<td><strong>M3</strong></td>
+<td>Full inspector + undo</td>
+</tr>
+<tr>
+<td><strong>M4</strong></td>
+<td>2D tilemaps</td>
+</tr>
+<tr>
+<td><strong>M5</strong></td>
+<td>3D materials + animation basics</td>
+</tr>
+<tr>
+<td><strong>M6</strong></td>
+<td>PIE + export</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="comparison-matrix">6. Comparison matrix</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Feature</th>
+<th>Godot 4</th>
+<th>Unity</th>
+<th>Spark Studio (target)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2D + 3D in one editor</td>
+<td>Yes</td>
+<td>Yes</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td>Tilemap editor</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>M4</td>
+</tr>
+<tr>
+<td>3D gizmos</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>M2–M3</td>
+</tr>
+<tr>
+<td>Visual scripting</td>
+<td>Yes</td>
+<td>Bolt</td>
+<td>No (v1)</td>
+</tr>
+<tr>
+<td>C# gameplay</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes (Spark.Scripting)</td>
+</tr>
+<tr>
+<td>Material graph</td>
+<td>Yes</td>
+<td>Shader Graph</td>
+<td>Inspector-only v1</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="approval-checklist">7. Approval checklist</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input disabled="disabled" type="checkbox"> 2D + 3D scope and milestone ordering approved</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox"> <strong>Spark Studio</strong> product name approved (vs. folder rename from <code>spark-2deditor</code>)</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox"> <code>project.spark</code> format approved</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox"> Avalonia + native viewport approach accepted for v1</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox"> Relationship to Spark C++ <code>SparkEditor</code> documented (complementary)</li>
+</ul>
+<hr>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="./GAP_ANALYSIS.md">GAP_ANALYSIS.md</a></li>
+<li><a href="./ROADMAP_CSHARP_AND_VIEWPORT.md">ROADMAP_CSHARP_AND_VIEWPORT.md</a> — C# API + Vulkan viewport phased plan</li>
+<li><a href="architecture.html">ARCHITECTURE.md</a></li>
+</ul>
+</div>
+              <footer class="doc-footer">
+                <p>Spark Studio documentation · <a href="https://github.com/hoihky/spark-studio">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
+              </footer>
+            </article>
+    
+            
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h1">
+                          <a href="#spark-studio-features-development-roadmap">Spark Studio — Features & Development Roadmap</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#1-product-vision">1. Product vision</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#non-goals-v1">Non-goals (v1)</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#2-architecture">2. Architecture</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#workspace-modes">Workspace modes</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#3-feature-catalog">3. Feature catalog</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#31-project-assets-shared">3.1 Project & assets (shared)</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#32-scene-hierarchy-shared">3.2 Scene hierarchy (shared)</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#33-viewport-shared-shell">3.3 Viewport — shared shell</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#34-viewport-2d-tools">3.4 Viewport — 2D tools</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#35-viewport-3d-tools">3.5 Viewport — 3D tools</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#36-inspector-2d-components">3.6 Inspector — 2D components</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#37-inspector-3d-components">3.7 Inspector — 3D components</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#38-animation-materials">3.8 Animation & materials</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#39-scripting-pie">3.9 Scripting & PIE</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#310-editor-ux">3.10 Editor UX</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#4-development-roadmap">4. Development roadmap</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#phase-0-foundation-weeks-13-in-progress">Phase 0 — Foundation (weeks 1–3) ✓ in progress</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#phase-1-project-scene-io-weeks-47">Phase 1 — Project & scene I/O (weeks 4–7)</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#phase-2-viewport-core-weeks-814">Phase 2 — Viewport core (weeks 8–14)</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#phase-3-inspector-hierarchy-weeks-1519">Phase 3 — Inspector & hierarchy (weeks 15–19)</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#phase-4-2d-content-tools-weeks-2025">Phase 4 — 2D content tools (weeks 20–25)</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#phase-5-3d-content-tools-weeks-2631">Phase 5 — 3D content tools (weeks 26–31)</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#phase-6-pie-scripting-ship-weeks-3238">Phase 6 — PIE, scripting, ship (weeks 32–38)</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#5-milestones">5. Milestones</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#6-comparison-matrix">6. Comparison matrix</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#7-approval-checklist">7. Approval checklist</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#related">Related</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+          </main>
+        </div>
+        
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
