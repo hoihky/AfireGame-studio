@@ -1,0 +1,21 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AfireStudio.ViewModels"
+             x:Class="AfireStudio.Views.Panels.ViewportPanelView"
+             x:DataType="vm:MainWindowViewModel">
+    <Border Background="#101418">
+        <Grid>
+            <TextBlock Text="Scene viewport"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       Foreground="{DynamicResource SkyTextSecondaryBrush}"
+                       FontSize="16" />
+            <TextBlock HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       Margin="0,36,0,0"
+                       Foreground="{DynamicResource SkyTextSecondaryBrush}"
+                       FontSize="12"
+                       Text="{Binding WorkspaceModeLabel, StringFormat='Afire {0} native host will render here'}" />
+        </Grid>
+    </Border>
+</UserControl>

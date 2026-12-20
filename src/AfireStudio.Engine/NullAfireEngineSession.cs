@@ -1,3 +1,5 @@
+using System.Collections.Concurrent;
+using AfireStudio.Contracts.Agent;
 using AfireStudio.Contracts.Editor;
 
 namespace AfireStudio.Engine;
@@ -5,6 +7,9 @@ namespace AfireStudio.Engine;
 /// <summary>UI-only session when Afire native libraries are not present.</summary>
 public sealed class NullAfireEngineSession : IAfireEngineSession
 {
+    private readonly ConcurrentDictionary<string, AgentJobStatus> _jobs = new();
+    private long _nextJob;
+
     public EditorWorkspaceMode WorkspaceMode { get; private set; } = EditorWorkspaceMode.ThreeD;
 
     public AfireEngineConnectionState State { get; private set; } = AfireEngineConnectionState.Disconnected;
@@ -33,6 +38,69 @@ public sealed class NullAfireEngineSession : IAfireEngineSession
     {
         WorkspaceMode = mode;
         return Task.CompletedTask;
+    }
+
+    public Task<AgentSubmitResult> SubmitAgentJobAsync(
+        AgentModality modality,
+        string prompt,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(prompt))
+        {
+            return Task.FromResult(new AgentSubmitResult(false, null, "Prompt is required."));
+        }
+
+        var jobId = $"null-job-{Interlocked.Increment(ref _nextJob)}";
+        _jobs[jobId] = AgentJobStatus.Queued;
+        return Task.FromResult(
+            new AgentSubmitResult(true, jobId, $"Stub queued {modality} job (native host offline)."));
+    }
+
+    public Task<AgentPollResult> PollAgentJobAsync(string jobId, CancellationToken cancellationToken = default)
+    {
+        if (!_jobs.TryGetValue(jobId, out var status))
+        {
+            return Task.FromResult(new AgentPollResult(false, AgentJobStatus.Unknown, "Unknown job."));
+        }
+
+        status = status switch
+        {
+            AgentJobStatus.Queued => AgentJobStatus.Running,
+            AgentJobStatus.Running => AgentJobStatus.PreviewReady,
+            _ => status,
+        };
+        _jobs[jobId] = status;
+        return Task.FromResult(new AgentPollResult(true, status, $"Status: {status}"));
+    }
+
+    public Task<AgentDecisionSessionResult> AcceptAgentJobAsync(
+        string jobId,
+        CancellationToken cancellationToken = default)
+    {
+        if (!_jobs.TryGetValue(jobId, out var status) || status != AgentJobStatus.PreviewReady)
+        {
+            return Task.FromResult(
+                new AgentDecisionSessionResult(false, status, "Job is not preview-ready."));
+        }
+
+        _jobs[jobId] = AgentJobStatus.Accepted;
+        return Task.FromResult(
+            new AgentDecisionSessionResult(true, AgentJobStatus.Accepted, "Accepted (null session stub)."));
+    }
+
+    public Task<AgentDecisionSessionResult> RejectAgentJobAsync(
+        string jobId,
+        CancellationToken cancellationToken = default)
+    {
+        if (!_jobs.ContainsKey(jobId))
+        {
+            return Task.FromResult(
+                new AgentDecisionSessionResult(false, AgentJobStatus.Unknown, "Unknown job."));
+        }
+
+        _jobs[jobId] = AgentJobStatus.Rejected;
+        return Task.FromResult(
+            new AgentDecisionSessionResult(true, AgentJobStatus.Rejected, "Rejected (null session stub)."));
     }
 
     public IReadOnlyList<EngineHierarchyNode> GetHierarchySnapshot() =>

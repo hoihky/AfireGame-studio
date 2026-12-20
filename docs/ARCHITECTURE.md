@@ -1,5 +1,7 @@
 # Architecture
 
+**AI-native authoring (engine plan):** see [`AI_NATIVE.md`](AI_NATIVE.md) → afire `docs/AFIRE_AGENT_ARCHITECTURE.md` / `AFIRE_AI_NATIVE_PLAN.md` / `AFIRE_AI_NATIVE_PROGRESS.md`.
+
 ## Product name
 
 | Name | What |

@@ -1,3 +1,4 @@
+using AfireStudio.Contracts.Agent;
 using AfireStudio.Contracts.Editor;
 using AfireStudio.Engine.Native;
 
@@ -115,6 +116,97 @@ public sealed class NativeAfireEngineSession : IAfireEngineSession
             {
                 AfireStudioHostNative.SetWorkspaceMode(_host, ToNativeMode(mode));
             }
+        }
+    }
+
+    public async Task<AgentSubmitResult> SubmitAgentJobAsync(
+        AgentModality modality,
+        string prompt,
+        CancellationToken cancellationToken = default)
+    {
+        await EnsureConnectedAsync(cancellationToken);
+
+        lock (_sync)
+        {
+            if (_host == IntPtr.Zero)
+            {
+                return new AgentSubmitResult(false, null, "Native host is not connected.");
+            }
+
+            if (!AfireStudioHostNative.TryAgentSubmit(_host, modality, prompt, out var jobId))
+            {
+                var error = AfireStudioHostNative.GetLastError(_host) ?? "agent_submit failed.";
+                return new AgentSubmitResult(false, null, error);
+            }
+
+            return new AgentSubmitResult(true, jobId, $"Submitted {modality} job {jobId}.");
+        }
+    }
+
+    public async Task<AgentPollResult> PollAgentJobAsync(string jobId, CancellationToken cancellationToken = default)
+    {
+        await EnsureConnectedAsync(cancellationToken);
+
+        lock (_sync)
+        {
+            if (_host == IntPtr.Zero)
+            {
+                return new AgentPollResult(false, AgentJobStatus.Unknown, "Native host is not connected.");
+            }
+
+            if (!AfireStudioHostNative.TryAgentPoll(_host, jobId, out var status))
+            {
+                var error = AfireStudioHostNative.GetLastError(_host) ?? "agent_poll failed.";
+                return new AgentPollResult(false, AgentJobStatus.Unknown, error);
+            }
+
+            return new AgentPollResult(true, status, $"Status: {status}");
+        }
+    }
+
+    public async Task<AgentDecisionSessionResult> AcceptAgentJobAsync(
+        string jobId,
+        CancellationToken cancellationToken = default)
+    {
+        await EnsureConnectedAsync(cancellationToken);
+
+        lock (_sync)
+        {
+            if (_host == IntPtr.Zero)
+            {
+                return new AgentDecisionSessionResult(false, AgentJobStatus.Unknown, "Native host is not connected.");
+            }
+
+            if (!AfireStudioHostNative.TryAgentAccept(_host, jobId))
+            {
+                var error = AfireStudioHostNative.GetLastError(_host) ?? "agent_accept failed.";
+                return new AgentDecisionSessionResult(false, AgentJobStatus.Unknown, error);
+            }
+
+            return new AgentDecisionSessionResult(true, AgentJobStatus.Accepted, $"Accepted {jobId}.");
+        }
+    }
+
+    public async Task<AgentDecisionSessionResult> RejectAgentJobAsync(
+        string jobId,
+        CancellationToken cancellationToken = default)
+    {
+        await EnsureConnectedAsync(cancellationToken);
+
+        lock (_sync)
+        {
+            if (_host == IntPtr.Zero)
+            {
+                return new AgentDecisionSessionResult(false, AgentJobStatus.Unknown, "Native host is not connected.");
+            }
+
+            if (!AfireStudioHostNative.TryAgentReject(_host, jobId))
+            {
+                var error = AfireStudioHostNative.GetLastError(_host) ?? "agent_reject failed.";
+                return new AgentDecisionSessionResult(false, AgentJobStatus.Unknown, error);
+            }
+
+            return new AgentDecisionSessionResult(true, AgentJobStatus.Rejected, $"Rejected {jobId}.");
         }
     }
 

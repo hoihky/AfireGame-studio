@@ -1,0 +1,15 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AfireStudio.ViewModels"
+             x:Class="AfireStudio.Views.Panels.InspectorPanelView"
+             x:DataType="vm:MainWindowViewModel">
+    <DockPanel Margin="8">
+        <TextBlock DockPanel.Dock="Top"
+                   Text="Inspector"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,8" />
+        <TextBlock Text="{Binding InspectorSummary}"
+                   TextWrapping="Wrap"
+                   Foreground="{DynamicResource SkyTextSecondaryBrush}" />
+    </DockPanel>
+</UserControl>

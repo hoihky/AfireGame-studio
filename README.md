@@ -16,6 +16,7 @@ A **C# Avalonia** game editor for **2D and 3D** games using the [Afire](https://
 | [docs/ROADMAP.md](docs/ROADMAP.md) | **2D + 3D** feature catalog and phased plan |
 | [docs/GAP_ANALYSIS.md](docs/GAP_ANALYSIS.md) | Gaps in Afire, SastrugiUI, LightMapper, LightMediator |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Solution layout and workspace mode |
+| [docs/AI_NATIVE.md](docs/AI_NATIVE.md) | Pointer to engine AI-native plan + progress |
 
 Regenerate HTML docs: `./docs/build-docs.sh` (requires sibling [MDWeb](https://github.com/hoihky/MDWeb) repo).
 

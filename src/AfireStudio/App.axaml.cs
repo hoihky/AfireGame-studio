@@ -25,6 +25,7 @@ public partial class App : Avalonia.Application
         var services = new ServiceCollection();
         services.AddAfireStudioApplication();
         services.AddAfireEngine(useNativeHost: true);
+        services.AddSingleton<AgentViewModel>();
         services.AddSingleton<MainWindowViewModel>();
         Services = services.BuildServiceProvider();
 

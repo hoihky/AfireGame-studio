@@ -3,8 +3,6 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using LightMediator;
 using AfireStudio.Application.Hierarchy;
-using AfireStudio.Application.Projects;
-using AfireStudio.Application.Selection;
 using AfireStudio.Contracts.Editor;
 using AfireStudio.Contracts.Projects;
 using AfireStudio.Contracts.Selection;
@@ -25,15 +23,22 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
     private string? _selectedEntityId;
     private EditorWorkspaceMode _workspaceMode = EditorWorkspaceMode.ThreeD;
 
-    public MainWindowViewModel(IMediator mediator, HierarchyService hierarchy, IAfireEngineSession engineSession)
+    public MainWindowViewModel(
+        IMediator mediator,
+        HierarchyService hierarchy,
+        IAfireEngineSession engineSession,
+        AgentViewModel agent)
     {
         _mediator = mediator;
         _hierarchy = hierarchy;
         _engineSession = engineSession;
+        Agent = agent;
         HierarchyNodes = new ObservableCollection<HierarchyNodeDto>();
         StatusText = _engineSession.StatusMessage;
         RefreshHierarchy();
     }
+
+    public AgentViewModel Agent { get; }
 
     public ObservableCollection<HierarchyNodeDto> HierarchyNodes { get; }
 
@@ -79,6 +84,11 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
         }
     }
 
+    public string InspectorSummary =>
+        SelectedEntityId is null
+            ? "Select an entity to inspect components."
+            : $"Selected {SelectedEntityId}. Component inspector arrives with engine hierarchy JSON.";
+
     public async Task OpenSampleProjectAsync()
     {
         var tempRoot = Path.Combine(Path.GetTempPath(), "AfireStudio", "SampleProject");
@@ -108,6 +118,7 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
     {
         await _mediator.SendAsync(new SelectEntityCommand(entityId));
         StatusText = entityId is null ? "Selection cleared" : $"Selected {entityId}";
+        OnPropertyChanged(nameof(InspectorSummary));
     }
 
     public void RefreshHierarchy()
@@ -118,6 +129,8 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
             HierarchyNodes.Add(node);
         }
     }
+
+    public void ReportAgentStatus(string message) => StatusText = message;
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
