@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gap analysis · Spark Studio</title>
-  <meta name="description" content="Cross-platform C# Avalonia game editor for 2D and 3D games on the Spark engine">
+  <title>Gap analysis · Afire Studio</title>
+  <meta name="description" content="Cross-platform C# Avalonia game editor for 2D and 3D games on the Afire engine">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -19,12 +19,12 @@
       
             <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
             
-      <a href="index.html" class="brand">Spark Studio</a>
+      <a href="index.html" class="brand">Afire Studio</a>
       <nav class="topbar-nav" aria-label="Primary">
         
                 <a href="index.html">Home</a>
                 
-        <a href="https://github.com/hoihky/spark-studio" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hoihky/afire-studio" target="_blank" rel="noopener">GitHub</a>
       </nav>
       
             <div class="search-wrap">
@@ -75,8 +75,8 @@
               <header class="doc-header">
                 <h1>Gap analysis</h1>
               </header>
-              <div class="doc-body"><h1 id="gap-analysis-spark-skyui-lightmapper-lightmediator">Gap Analysis — Spark, SkyUI, LightMapper, LightMediator</h1>
-<p>What each dependency provides versus what <strong>Spark Studio</strong> (2D + 3D Avalonia editor) requires.</p>
+              <div class="doc-body"><h1 id="gap-analysis-afire-sastrugiui-lightmapper-lightmediator">Gap Analysis — Afire, SastrugiUI, LightMapper, LightMediator</h1>
+<p>What each dependency provides versus what <strong>Afire Studio</strong> (2D + 3D Avalonia editor) requires.</p>
 <table class="table">
 <thead>
 <tr>
@@ -86,12 +86,12 @@
 </thead>
 <tbody>
 <tr>
-<td>Spark</td>
-<td><code>../spark</code></td>
+<td>Afire</td>
+<td><code>../afire</code></td>
 </tr>
 <tr>
-<td>SkyUI</td>
-<td><code>../skyui</code></td>
+<td>SastrugiUI</td>
+<td><code>../SastrugiUI</code></td>
 </tr>
 <tr>
 <td>LightMapper</td>
@@ -115,12 +115,12 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>Spark</strong></td>
+<td><strong>Afire</strong></td>
 <td>Strong dual runtime: 2D sprites/tilemaps/physics + 3D forward PBR, skinning, terrain</td>
-<td>No managed editor host API; <code>scripting/</code> missing locally; incomplete serialization; no <code>RenderTexture</code>; C++ <code>SparkEditor</code> not reusable from Avalonia</td>
+<td>No managed editor host API; <code>scripting/</code> missing locally; incomplete serialization; no <code>RenderTexture</code>; C++ <code>AfireEditor</code> not reusable from Avalonia</td>
 </tr>
 <tr>
-<td><strong>SkyUI</strong></td>
+<td><strong>SastrugiUI</strong></td>
 <td>Shell, grids, timeline, diagram</td>
 <td>No dock workspace, property grid, 3D viewport chrome, gizmo toolbar icons</td>
 </tr>
@@ -138,8 +138,8 @@
 </table>
 <p><strong>Highest-risk gap:</strong> Vulkan viewport embedding in Avalonia for <strong>both</strong> orthographic 2D and perspective 3D views. Detailed phased plan: <a href="./ROADMAP_CSHARP_AND_VIEWPORT.md">ROADMAP_CSHARP_AND_VIEWPORT.md</a>.</p>
 <hr>
-<h2 id="spark-engine">1. Spark engine</h2>
-<h3 id="what-spark-provides-editor-relevant">1.1 What Spark provides (editor-relevant)</h3>
+<h2 id="afire-engine">1. Afire engine</h2>
+<h3 id="what-afire-provides-editor-relevant">1.1 What Afire provides (editor-relevant)</h3>
 <table class="table">
 <thead>
 <tr>
@@ -176,17 +176,17 @@
 </tr>
 <tr>
 <td>Serialization</td>
-<td>Partial <code>spark_scene_v4</code> (~28+/64 kinds)</td>
+<td>Partial <code>afire_scene_v4</code> (~28+/64 kinds)</td>
 <td>Same format — mesh, lights, skinned mesh handlers exist</td>
 </tr>
 <tr>
 <td>Interop</td>
-<td><code>SparkInterop.h</code> — sprite, tilemap, Camera2D, mesh, lights, animator</td>
+<td><code>AfireInterop.h</code> — sprite, tilemap, Camera2D, mesh, lights, animator</td>
 <td>Same header</td>
 </tr>
 <tr>
 <td>Shared lib</td>
-<td><code>SPARK_BUILD_ENGINE_SHARED</code> → <code>SparkEngine</code> DLL</td>
+<td><code>AFIRE_BUILD_ENGINE_SHARED</code> → <code>AfireEngine</code> DLL</td>
 <td>Same</td>
 </tr>
 </tbody>
@@ -212,7 +212,7 @@
 <td><strong>No external editor host C API</strong></td>
 <td>Cannot drive engine from Avalonia</td>
 <td>Same</td>
-<td><code>SparkStudio.NativeHost</code> + background thread</td>
+<td><code>AfireStudio.NativeHost</code> + background thread</td>
 </tr>
 <tr>
 <td><strong>No <code>RenderTexture</code> / readback</strong></td>
@@ -224,7 +224,7 @@
 <td><strong>Tilemap / 2D physics serialization</strong></td>
 <td>Scenes don't round-trip</td>
 <td>—</td>
-<td>Add Spark component handlers</td>
+<td>Add Afire component handlers</td>
 </tr>
 <tr>
 <td><strong>Incomplete 3D handler coverage</strong></td>
@@ -236,10 +236,10 @@
 <td><strong>No asset database</strong></td>
 <td>Manual folder scan</td>
 <td>Same</td>
-<td><code>SparkStudio</code> project layer (<code>project.spark</code>)</td>
+<td><code>AfireStudio</code> project layer (<code>project.afire</code>)</td>
 </tr>
 <tr>
-<td><strong>C++ <code>SparkEditor</code> separate</strong></td>
+<td><strong>C++ <code>AfireEditor</code> separate</strong></td>
 <td>Duplicate effort if not coordinated</td>
 <td>Already has 3D gizmo prototype</td>
 <td><strong>Port</strong> <code>SceneEditor3DDemo</code> + <code>EditorApplication</code> patterns into NativeHost, don't fork logic</td>
@@ -248,7 +248,7 @@
 <td><strong>C# surface &lt; C++</strong></td>
 <td>Many 2D kinds</td>
 <td>Many 3D kinds</td>
-<td>Expand <code>SparkInterop.h</code></td>
+<td>Expand <code>AfireInterop.h</code></td>
 </tr>
 </tbody>
 </table>
@@ -279,7 +279,7 @@
 </tr>
 <tr>
 <td>Material asset format</td>
-<td>Runtime <code>MaterialComponent</code> only — need <code>.sparkmat</code> convention</td>
+<td>Runtime <code>MaterialComponent</code> only — need <code>.afiremat</code> convention</td>
 </tr>
 <tr>
 <td>Animation editor deps</td>
@@ -287,7 +287,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="recommended-spark-upstream-work-priority">1.4 Recommended Spark upstream work (priority)</h3>
+<h3 id="recommended-afire-upstream-work-priority">1.4 Recommended Afire upstream work (priority)</h3>
 <table class="table">
 <thead>
 <tr>
@@ -300,11 +300,11 @@
 <tr>
 <td>P0</td>
 <td>Ship <code>scripting/</code> + CI bindings</td>
-<td>Entire Spark Studio</td>
+<td>Entire Afire Studio</td>
 </tr>
 <tr>
 <td>P0</td>
-<td><code>sparkstudio_host_*</code> / generic editor host C API</td>
+<td><code>afirestudio_host_*</code> / generic editor host C API</td>
 <td>Avalonia embed</td>
 </tr>
 <tr>
@@ -334,26 +334,26 @@
 </tr>
 </tbody>
 </table>
-<h3 id="relationship-to-spark-c-sparkeditor">1.5 Relationship to Spark C++ SparkEditor</h3>
-<p>Spark's in-repo <strong>SparkEditor</strong> (<code>spark/editor/</code>, <code>SPARK_BUILD_EDITOR</code>) is a <strong>C++ retained-UI</strong> shell with 3D-first milestones. Spark Studio is the <strong>managed, cross-platform</strong> product editor.</p>
+<h3 id="relationship-to-afire-c-afireeditor">1.5 Relationship to Afire C++ AfireEditor</h3>
+<p>Afire's in-repo <strong>AfireEditor</strong> (<code>afire_editor/</code>, <code>AFIRE_BUILD_EDITOR</code>) is a <strong>C++ retained-UI</strong> shell with 3D-first milestones. Afire Studio is the <strong>managed, cross-platform</strong> product editor.</p>
 <table class="table">
 <thead>
 <tr>
 <th>Capability</th>
-<th>C++ SparkEditor</th>
-<th>Spark Studio</th>
+<th>C++ AfireEditor</th>
+<th>Afire Studio</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>UI toolkit</td>
-<td><code>spark/ui</code></td>
-<td>Avalonia + SkyUI</td>
+<td><code>afire/ui</code></td>
+<td>Avalonia + SastrugiUI</td>
 </tr>
 <tr>
 <td>2D tilemaps</td>
 <td>Not planned in C++ editor M0–M3</td>
-<td><strong>Primary</strong> in Spark Studio M4</td>
+<td><strong>Primary</strong> in Afire Studio M4</td>
 </tr>
 <tr>
 <td>3D gizmos</td>
@@ -367,9 +367,9 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Recommendation:</strong> Share <strong>engine services</strong> (serialization, pick, gizmo math) in <code>spark/editor/</code> or <code>spark/scene/</code> as C++ libraries linked by both hosts — avoid duplicating gizmo/pick code.</p>
+<p><strong>Recommendation:</strong> Share <strong>engine services</strong> (serialization, pick, gizmo math) in <code>afire_editor/</code> or <code>afire/scene/</code> as C++ libraries linked by both hosts — avoid duplicating gizmo/pick code.</p>
 <hr>
-<h2 id="skyui">2. SkyUI</h2>
+<h2 id="sastrugiui">2. SastrugiUI</h2>
 <h3 id="useful-today">2.1 Useful today</h3>
 <table class="table">
 <thead>
@@ -447,12 +447,12 @@
 </tr>
 </tbody>
 </table>
-<h3 id="skyui-roadmap-alignment">2.3 SkyUI roadmap alignment</h3>
+<h3 id="sastrugiui-roadmap-alignment">2.3 SastrugiUI roadmap alignment</h3>
 <table class="table">
 <thead>
 <tr>
-<th>SkyUI phase</th>
-<th>Spark Studio benefit</th>
+<th>SastrugiUI phase</th>
+<th>Afire Studio benefit</th>
 </tr>
 </thead>
 <tbody>
@@ -487,7 +487,7 @@
 <tbody>
 <tr>
 <td>Assembly-local pairs</td>
-<td>POCO bridge in <code>SparkStudio.Core</code></td>
+<td>POCO bridge in <code>AfireStudio.Core</code></td>
 </tr>
 <tr>
 <td>Polymorphic <code>ComponentDto</code> lists</td>
@@ -511,7 +511,7 @@
 <tbody>
 <tr>
 <td>No undo stack</td>
-<td><code>IUndoStack</code> + middleware in <code>SparkStudio.Application</code></td>
+<td><code>IUndoStack</code> + middleware in <code>AfireStudio.Application</code></td>
 </tr>
 <tr>
 <td>Mode switch should be undoable</td>
@@ -547,12 +547,12 @@
 <tr>
 <td>2D/3D mode switch without scene reload</td>
 <td>Medium</td>
-<td>Engine <code>EditorApplication::SetWorkspaceMode</code> pattern exists in Spark docs</td>
+<td>Engine <code>EditorApplication::SetWorkspaceMode</code> pattern exists in Afire docs</td>
 </tr>
 <tr>
 <td>Duplicate editor code (C++ vs C#)</td>
 <td>Medium</td>
-<td>Extract shared pick/gizmo to Spark engine</td>
+<td>Extract shared pick/gizmo to Afire engine</td>
 </tr>
 <tr>
 <td>Bindings drift</td>
@@ -568,28 +568,28 @@
 <tr>
 <th>Gap</th>
 <th>Owner</th>
-<th>Spark Studio workaround</th>
+<th>Afire Studio workaround</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Viewport embed</td>
-<td>Spark</td>
+<td>Afire</td>
 <td>NativeHost thread</td>
 </tr>
 <tr>
 <td>3D gizmo / pick</td>
-<td>Spark</td>
+<td>Afire</td>
 <td>Port <code>SceneEditor3DDemo</code></td>
 </tr>
 <tr>
 <td>2D tilemap save</td>
-<td>Spark</td>
+<td>Afire</td>
 <td>TMX sidecar until handler</td>
 </tr>
 <tr>
 <td>Property grid UI</td>
-<td>SkyUI + Studio</td>
+<td>SastrugiUI + Studio</td>
 <td>Custom inspector</td>
 </tr>
 <tr>
@@ -605,7 +605,7 @@
 <tr>
 <td>Asset DB</td>
 <td>Studio</td>
-<td><code>project.spark</code></td>
+<td><code>project.afire</code></td>
 </tr>
 </tbody>
 </table>
@@ -614,11 +614,11 @@
 <ul>
 <li><a href="roadmap.html">ROADMAP.md</a></li>
 <li><a href="./ROADMAP_CSHARP_AND_VIEWPORT.md">ROADMAP_CSHARP_AND_VIEWPORT.md</a> — C# API layers + Vulkan viewport embedding (Tracks A &amp; B)</li>
-<li>Spark: <code>docs/SPARK_EDITOR_PLAN.md</code>, <code>docs/GUI_EDITOR_ROADMAP.md</code>, <code>docs/SCENE_AND_RENDERING_GAPS.md</code></li>
+<li>Afire: <code>docs/AFIRE_EDITOR_PLAN.md</code>, <code>docs/GUI_EDITOR_ROADMAP.md</code>, <code>docs/SCENE_AND_RENDERING_GAPS.md</code></li>
 </ul>
 </div>
               <footer class="doc-footer">
-                <p>Spark Studio documentation · <a href="https://github.com/hoihky/spark-studio">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
+                <p>Afire Studio documentation · <a href="https://github.com/hoihky/afire-studio">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
               </footer>
             </article>
     
@@ -628,7 +628,7 @@
                   <ul>
                     
                         <li class="toc-h1">
-                          <a href="#gap-analysis-spark-skyui-lightmapper-lightmediator">Gap Analysis — Spark, SkyUI, LightMapper, LightMediator</a>
+                          <a href="#gap-analysis-afire-sastrugiui-lightmapper-lightmediator">Gap Analysis — Afire, SastrugiUI, LightMapper, LightMediator</a>
                         </li>
                         
                         <li class="toc-h2">
@@ -636,11 +636,11 @@
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#1-spark-engine">1. Spark engine</a>
+                          <a href="#1-afire-engine">1. Afire engine</a>
                         </li>
                         
                         <li class="toc-h3">
-                          <a href="#11-what-spark-provides-editor-relevant">1.1 What Spark provides (editor-relevant)</a>
+                          <a href="#11-what-afire-provides-editor-relevant">1.1 What Afire provides (editor-relevant)</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -652,15 +652,15 @@
                         </li>
                         
                         <li class="toc-h3">
-                          <a href="#14-recommended-spark-upstream-work-priority">1.4 Recommended Spark upstream work (priority)</a>
+                          <a href="#14-recommended-afire-upstream-work-priority">1.4 Recommended Afire upstream work (priority)</a>
                         </li>
                         
                         <li class="toc-h3">
-                          <a href="#15-relationship-to-spark-c-sparkeditor">1.5 Relationship to Spark C++ SparkEditor</a>
+                          <a href="#15-relationship-to-afire-c-afireeditor">1.5 Relationship to Afire C++ AfireEditor</a>
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#2-skyui">2. SkyUI</a>
+                          <a href="#2-sastrugiui">2. SastrugiUI</a>
                         </li>
                         
                         <li class="toc-h3">
@@ -672,7 +672,7 @@
                         </li>
                         
                         <li class="toc-h3">
-                          <a href="#23-skyui-roadmap-alignment">2.3 SkyUI roadmap alignment</a>
+                          <a href="#23-sastrugiui-roadmap-alignment">2.3 SastrugiUI roadmap alignment</a>
                         </li>
                         
                         <li class="toc-h2">

@@ -31,7 +31,7 @@
         {{ else }}
         <a href="{{ home_url }}">Home</a>
         {{ end }}
-        <a href="https://github.com/hoihky/spark-studio" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hoihky/AfireGame-studio" target="_blank" rel="noopener">GitHub</a>
       </nav>
       {{ if !is_home }}
       <div class="search-wrap">

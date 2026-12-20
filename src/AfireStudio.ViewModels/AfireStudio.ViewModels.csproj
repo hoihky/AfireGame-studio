@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>AfireStudio.ViewModels</RootNamespace>
+    <AssemblyName>AfireStudio.ViewModels</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AfireStudio.Application\AfireStudio.Application.csproj" />
+    <ProjectReference Include="..\AfireStudio.Contracts\AfireStudio.Contracts.csproj" />
+    <ProjectReference Include="..\AfireStudio.Core\AfireStudio.Core.csproj" />
+  </ItemGroup>
+</Project>

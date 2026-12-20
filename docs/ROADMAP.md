@@ -1,10 +1,10 @@
-# Spark Studio — Features & Development Roadmap
+# Afire Studio — Features & Development Roadmap
 
-A **C# Avalonia** game editor for **2D and 3D** games built on the [Spark](https://github.com/hoihky/spark) engine. Editor UI uses [SkyUI](https://github.com/hoihky/skyui); application logic uses [LightMediator](https://github.com/hoihky/lightmediator) and [LightMapper](https://github.com/hoihky/lightmapper). Spark runs as a **native shared library** (`SparkEngine` + `SparkInterop`) hosted by `SparkStudio.NativeHost`.
+A **C# Avalonia** game editor for **2D and 3D** games built on the [Afire](https://github.com/hoihky/AfireGame) engine. Editor UI uses [SastrugiUI](https://github.com/hoihky/SastrugiUI); application logic uses [LightMediator](https://github.com/hoihky/lightmediator) and [LightMapper](https://github.com/hoihky/lightmapper). Afire runs as a **native shared library** (`AfireEngine` + `AfireInterop`) hosted by `AfireStudio.NativeHost`.
 
 **Status:** Draft for review and approval.
 
-> **Naming:** This product is **Spark Studio** (managed Avalonia editor). Spark's in-engine C++ executable remains **SparkEditor** — complementary, not replaced.
+> **Naming:** This product is **Afire Studio** (managed Avalonia editor). Afire's in-engine C++ executable remains **AfireEditor** — complementary, not replaced.
 
 > **Critical path:** The two engine gaps blocking Studio — **C# API** and **Vulkan viewport embedding** — are detailed in [ROADMAP_CSHARP_AND_VIEWPORT.md](./ROADMAP_CSHARP_AND_VIEWPORT.md) (Tracks A & B).
 
@@ -15,16 +15,16 @@ A **C# Avalonia** game editor for **2D and 3D** games built on the [Spark](https
 | Goal | Description |
 |------|-------------|
 | **Unified authoring** | One editor for 2D platformers, top-down games, and 3D action/FPS — switch workspace mode without changing tools. |
-| **Spark-native** | Scenes map directly to Spark ECS (`GameWorld`, sprites, tilemaps, meshes, lights, physics, animation). |
+| **Afire-native** | Scenes map directly to Afire ECS (`GameWorld`, sprites, tilemaps, meshes, lights, physics, animation). |
 | **Professional workflow** | Docked panels, undo/redo, PIE, asset pipeline — comparable to Godot 4 / Unity entry workflow. |
-| **Scripting-ready** | Game logic in C# (`Spark.Scripting`) or C++; editor orchestrates build + play-in-editor. |
+| **Scripting-ready** | Game logic in C# (`Afire.Scripting`) or C++; editor orchestrates build + play-in-editor. |
 
 ### Non-goals (v1)
 
 - Node-based shader / material graphs.
 - Visual scripting.
 - Full parity with Unity/Unreal toolchains on day one.
-- Replacing Spark's lightweight C++ `SparkEditor` (can share patterns, not code).
+- Replacing Afire's lightweight C++ `AfireEditor` (can share patterns, not code).
 
 ---
 
@@ -32,19 +32,19 @@ A **C# Avalonia** game editor for **2D and 3D** games built on the [Spark](https
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────┐
-│  SparkStudio (Avalonia + SkyUI)                                      │
+│  AfireStudio (Avalonia + SastrugiUI)                                      │
 │  ┌─────────────┬──────────────────────────────┬──────────────────┐   │
 │  │ Hierarchy   │  Scene viewport (2D / 3D)    │  Inspector       │   │
-│  │ Project     │  [Spark Vulkan render]       │  Tilemap / Mat    │   │
+│  │ Project     │  [Afire Vulkan render]       │  Tilemap / Mat    │   │
 │  │ Console     │                              │  Animation       │   │
 │  └─────────────┴──────────────────────────────┴──────────────────┘   │
 ├──────────────────────────────────────────────────────────────────────┤
-│  SparkStudio.Application — LightMediator commands, undo, services     │
-│  SparkStudio.Core — domain DTOs + LightMapper                         │
+│  AfireStudio.Application — LightMediator commands, undo, services     │
+│  AfireStudio.Core — domain DTOs + LightMapper                         │
 ├──────────────────────────────────────────────────────────────────────┤
-│  SparkStudio.Engine → Spark.Bindings → SparkInterop (C ABI)          │
+│  AfireStudio.Engine → Afire.Bindings → AfireInterop (C ABI)          │
 ├──────────────────────────────────────────────────────────────────────┤
-│  SparkStudio.NativeHost.dylib → SparkEngine.dylib                    │
+│  AfireStudio.NativeHost.dylib → AfireEngine.dylib                    │
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -65,11 +65,11 @@ Mode switches: viewport controller, add-component menu filter, gizmo behavior, n
 
 | ID | Feature | Priority |
 |----|---------|----------|
-| PRJ-01 | New / open / save `project.spark` | P0 |
+| PRJ-01 | New / open / save `project.afire` | P0 |
 | PRJ-02 | Asset browser with thumbnails | P0 |
 | PRJ-03 | Import: PNG, glTF/OBJ, WAV, TMX, Aseprite JSON | P1 |
-| PRJ-04 | GUID references + `.sparkscene` / `.sparkmat` assets | P1 |
-| PRJ-05 | Export game build (C# + `SparkScriptHost`) | P2 |
+| PRJ-04 | GUID references + `.afirescene` / `.afiremat` assets | P1 |
+| PRJ-05 | Export game build (C# + `AfireScriptHost`) | P2 |
 
 ### 3.2 Scene hierarchy (shared)
 
@@ -78,7 +78,7 @@ Mode switches: viewport controller, add-component menu filter, gizmo behavior, n
 | HIE-01 | Entity tree ↔ `GameWorld` CRUD | P0 |
 | HIE-02 | Multi-select, duplicate, reparent | P0 |
 | HIE-03 | Search by name / component | P1 |
-| HIE-04 | Prefabs (`.sparkprefab`) | P1 |
+| HIE-04 | Prefabs (`.afireprefab`) | P1 |
 
 ### 3.3 Viewport — shared shell
 
@@ -136,7 +136,7 @@ Mode switches: viewport controller, add-component menu filter, gizmo behavior, n
 
 | ID | Feature | Priority |
 |----|---------|----------|
-| ANM-01 | 2D sprite clip scrubber (`VideoTimeline` / SkyUI) | P1 |
+| ANM-01 | 2D sprite clip scrubber (`VideoTimeline` / SastrugiUI) | P1 |
 | ANM-02 | 3D skeletal timeline (depends on ANIMATION_3D roadmap) | P2 |
 | MAT-01 | Material inspector (PBR channels, texture slots) | P1 |
 | MAT-02 | Lit preview sphere / mesh | P1 |
@@ -164,14 +164,14 @@ Mode switches: viewport controller, add-component menu filter, gizmo behavior, n
 
 ### Phase 0 — Foundation (weeks 1–3) ✓ in progress
 
-- SparkStudio solution, SkyUI shell, LightMediator + LightMapper wired
+- AfireStudio solution, SastrugiUI shell, LightMediator + LightMapper wired
 - **2D / 3D workspace toggle** (UI + stub hierarchy)
 - Native host C ABI stub
 
 ### Phase 1 — Project & scene I/O (weeks 4–7)
 
-- `project.spark` + templates (2D platformer, 3D empty + sun)
-- Load/save `spark_scene_v4` via C# bindings
+- `project.afire` + templates (2D platformer, 3D empty + sun)
+- Load/save `afire_scene_v4` via C# bindings
 - Project browser panel
 
 ### Phase 2 — Viewport core (weeks 8–14)
@@ -197,7 +197,7 @@ Mode switches: viewport controller, add-component menu filter, gizmo behavior, n
 
 - Material editor panel
 - 3D physics collider authoring
-- Skinned mesh + animation scrubber (when Spark animation API ready)
+- Skinned mesh + animation scrubber (when Afire animation API ready)
 
 ### Phase 6 — PIE, scripting, ship (weeks 32–38)
 
@@ -222,13 +222,13 @@ Mode switches: viewport controller, add-component menu filter, gizmo behavior, n
 
 ## 6. Comparison matrix
 
-| Feature | Godot 4 | Unity | Spark Studio (target) |
+| Feature | Godot 4 | Unity | Afire Studio (target) |
 |---------|---------|-------|------------------------|
 | 2D + 3D in one editor | Yes | Yes | **Yes** |
 | Tilemap editor | Yes | Yes | M4 |
 | 3D gizmos | Yes | Yes | M2–M3 |
 | Visual scripting | Yes | Bolt | No (v1) |
-| C# gameplay | No | Yes | Yes (Spark.Scripting) |
+| C# gameplay | No | Yes | Yes (Afire.Scripting) |
 | Material graph | Yes | Shader Graph | Inspector-only v1 |
 
 ---
@@ -236,10 +236,10 @@ Mode switches: viewport controller, add-component menu filter, gizmo behavior, n
 ## 7. Approval checklist
 
 - [ ] 2D + 3D scope and milestone ordering approved
-- [ ] **Spark Studio** product name approved (vs. folder rename from `spark-2deditor`)
-- [ ] `project.spark` format approved
+- [ ] **Afire Studio** product name approved (vs. folder rename from `afire-2deditor`)
+- [ ] `project.afire` format approved
 - [ ] Avalonia + native viewport approach accepted for v1
-- [ ] Relationship to Spark C++ `SparkEditor` documented (complementary)
+- [ ] Relationship to Afire C++ `AfireEditor` documented (complementary)
 
 ---
 

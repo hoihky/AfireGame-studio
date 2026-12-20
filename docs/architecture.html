@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Architecture · Spark Studio</title>
-  <meta name="description" content="Cross-platform C# Avalonia game editor for 2D and 3D games on the Spark engine">
+  <title>Architecture · Afire Studio</title>
+  <meta name="description" content="Cross-platform C# Avalonia game editor for 2D and 3D games on the Afire engine">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -19,12 +19,12 @@
       
             <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
             
-      <a href="index.html" class="brand">Spark Studio</a>
+      <a href="index.html" class="brand">Afire Studio</a>
       <nav class="topbar-nav" aria-label="Primary">
         
                 <a href="index.html">Home</a>
                 
-        <a href="https://github.com/hoihky/spark-studio" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hoihky/afire-studio" target="_blank" rel="noopener">GitHub</a>
       </nav>
       
             <div class="search-wrap">
@@ -86,48 +86,48 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>Spark Studio</strong></td>
+<td><strong>Afire Studio</strong></td>
 <td>This repo — Avalonia game editor (2D + 3D)</td>
 </tr>
 <tr>
-<td><strong>SparkEditor</strong></td>
-<td>Spark engine's C++ in-engine editor (separate binary)</td>
+<td><strong>AfireEditor</strong></td>
+<td>Afire engine's C++ in-engine editor (separate binary)</td>
 </tr>
 <tr>
-<td><strong>SparkEngine</strong></td>
+<td><strong>AfireEngine</strong></td>
 <td>Native game engine shared library</td>
 </tr>
 </tbody>
 </table>
 <h2 id="solution-layout">Solution layout</h2>
-<pre><code class="language-text">spark-studio/
-├── SparkStudio.sln
+<pre><code class="language-text">afire-studio/
+├── AfireStudio.sln
 ├── Directory.Build.props
 ├── docs/
 ├── native/
 │   ├── CMakeLists.txt
-│   ├── include/SparkStudioHost.h
-│   └── SparkStudio.NativeHost/
+│   ├── include/AfireStudioHost.h
+│   └── AfireStudio.NativeHost/
 └── src/
-    ├── SparkStudio/               # Avalonia executable
-    ├── SparkStudio.ViewModels/
-    ├── SparkStudio.Application/   # LightMediator handlers
-    ├── SparkStudio.Contracts/     # Commands, EditorWorkspaceMode
-    ├── SparkStudio.Core/          # DTOs, LightMapper, EditorProject
-    └── SparkStudio.Engine/        # ISparkEngineSession, native P/Invoke
+    ├── AfireStudio/               # Avalonia executable
+    ├── AfireStudio.ViewModels/
+    ├── AfireStudio.Application/   # LightMediator handlers
+    ├── AfireStudio.Contracts/     # Commands, EditorWorkspaceMode
+    ├── AfireStudio.Core/          # DTOs, LightMapper, EditorProject
+    └── AfireStudio.Engine/        # IAfireEngineSession, native P/Invoke
 </code></pre>
 <h2 id="dependency-rules">Dependency rules</h2>
-<pre><code class="language-text">SparkStudio → ViewModels, Application, Engine, SkyUI.*, Avalonia
+<pre><code class="language-text">AfireStudio → ViewModels, Application, Engine, SastrugiUI.*, Avalonia
 
-SparkStudio.ViewModels → Application, Contracts, Core
+AfireStudio.ViewModels → Application, Contracts, Core
 
-SparkStudio.Application → Contracts, Core, Engine, LightMediator
+AfireStudio.Application → Contracts, Core, Engine, LightMediator
 
-SparkStudio.Core → LightMapper
+AfireStudio.Core → LightMapper
 
-SparkStudio.Contracts → LightMediator
+AfireStudio.Contracts → LightMediator
 
-SparkStudio.Engine → Contracts, Spark.Bindings (optional)
+AfireStudio.Engine → Contracts, Afire.Bindings (optional)
 </code></pre>
 <h2 id="external-references">External references</h2>
 <p>Sibling repositories (clone next to this repo):</p>
@@ -140,8 +140,8 @@ SparkStudio.Engine → Contracts, Spark.Bindings (optional)
 </thead>
 <tbody>
 <tr>
-<td>SkyUI</td>
-<td><code>../skyui/src/...</code></td>
+<td>SastrugiUI</td>
+<td><code>../SastrugiUI/src/...</code></td>
 </tr>
 <tr>
 <td>LightMapper</td>
@@ -152,26 +152,26 @@ SparkStudio.Engine → Contracts, Spark.Bindings (optional)
 <td><code>../lightmediator/src/LightMediator/</code></td>
 </tr>
 <tr>
-<td>Spark.Bindings</td>
-<td><code>../spark/scripting/bindings/generated/Spark.Bindings/</code></td>
+<td>Afire.Bindings</td>
+<td><code>../afire-sharp/scripting/bindings/generated/Afire.Bindings/</code></td>
 </tr>
 </tbody>
 </table>
 <h2 id="workspace-mode-flow">Workspace mode flow</h2>
 <pre><code class="language-text">UI (2D / 3D buttons)
 → SetWorkspaceModeCommand (LightMediator)
-→ WorkspaceStore + ISparkEngineSession.SetWorkspaceModeAsync
-→ sparkstudio_host_set_workspace_mode (native)
+→ WorkspaceStore + IAfireEngineSession.SetWorkspaceModeAsync
+→ afirestudio_host_set_workspace_mode (native)
 → Engine: swap camera, gizmo, component menu filter
 → WorkspaceModeChangedNotification → refresh hierarchy / toolbar
 </code></pre>
 <h2 id="native-host-api">Native host API</h2>
-<p>See <code>native/include/SparkStudioHost.h</code>:</p>
+<p>See <code>native/include/AfireStudioHost.h</code>:</p>
 <ul>
-<li><code>sparkstudio_host_create</code> / <code>destroy</code></li>
-<li><code>sparkstudio_host_run_frame</code></li>
-<li><code>sparkstudio_host_set_viewport_scissor</code></li>
-<li><code>sparkstudio_host_set_workspace_mode</code> (<code>2D</code> | <code>3D</code>)</li>
+<li><code>afirestudio_host_create</code> / <code>destroy</code></li>
+<li><code>afirestudio_host_run_frame</code></li>
+<li><code>afirestudio_host_set_viewport_scissor</code></li>
+<li><code>afirestudio_host_set_workspace_mode</code> (<code>2D</code> | <code>3D</code>)</li>
 </ul>
 <h2 id="panel-map">Panel map</h2>
 <table class="table">
@@ -211,18 +211,18 @@ SparkStudio.Engine → Contracts, Spark.Bindings (optional)
 </tbody>
 </table>
 <h2 id="project-file">Project file</h2>
-<p><code>project.spark</code> (JSON):</p>
+<p><code>project.afire</code> (JSON):</p>
 <pre><code class="language-json">{
-  &quot;format&quot;: &quot;spark_project_v1&quot;,
+  &quot;format&quot;: &quot;afire_project_v1&quot;,
   &quot;name&quot;: &quot;MyGame&quot;,
-  &quot;mainScene&quot;: &quot;scenes/main.sparkscene&quot;,
+  &quot;mainScene&quot;: &quot;scenes/main.afirescene&quot;,
   &quot;assetsRoot&quot;: &quot;assets&quot;
 }
 </code></pre>
 <p>Default asset folders: <code>sprites/</code>, <code>tilesets/</code>, <code>models/</code>, <code>materials/</code>, <code>audio/</code>, <code>scripts/</code>.</p>
 </div>
               <footer class="doc-footer">
-                <p>Spark Studio documentation · <a href="https://github.com/hoihky/spark-studio">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
+                <p>Afire Studio documentation · <a href="https://github.com/hoihky/afire-studio">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
               </footer>
             </article>
     

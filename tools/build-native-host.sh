@@ -3,7 +3,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BUILD_DIR="${ROOT}/native/build"
-SPARK_ROOT="${SPARK_ROOT:-${ROOT}/../spark}"
+AFIRE_ENGINE_ROOT="${AFIRE_ENGINE_ROOT:-${ROOT}/../afire}"
 
 find_cmake() {
   if command -v cmake >/dev/null 2>&1; then
@@ -40,14 +40,14 @@ fi
 
 echo "Using cmake: ${CMAKE}"
 
-"${CMAKE}" -S "${ROOT}/native" -B "${BUILD_DIR}" -DSPARK_ROOT="${SPARK_ROOT}"
+"${CMAKE}" -S "${ROOT}/native" -B "${BUILD_DIR}" -DAFIRE_ENGINE_ROOT="${AFIRE_ENGINE_ROOT}"
 "${CMAKE}" --build "${BUILD_DIR}"
 
-LIB_NAME="SparkStudio.NativeHost.dylib"
+LIB_NAME="AfireStudio.NativeHost.dylib"
 if [[ "$(uname -s)" == "Linux" ]]; then
-  LIB_NAME="SparkStudio.NativeHost.so"
+  LIB_NAME="AfireStudio.NativeHost.so"
 elif [[ "$(uname -s)" == MINGW* ]] || [[ "$(uname -s)" == MSYS* ]] || [[ "$(uname -s)" == CYGWIN* ]]; then
-  LIB_NAME="SparkStudio.NativeHost.dll"
+  LIB_NAME="AfireStudio.NativeHost.dll"
 fi
 
 echo "Built: ${BUILD_DIR}/${LIB_NAME}"

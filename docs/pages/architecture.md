@@ -9,44 +9,44 @@ order: 10
 
 | Name | What |
 |------|------|
-| **Spark Studio** | This repo — Avalonia game editor (2D + 3D) |
-| **SparkEditor** | Spark engine's C++ in-engine editor (separate binary) |
-| **SparkEngine** | Native game engine shared library |
+| **Afire Studio** | This repo — Avalonia game editor (2D + 3D) |
+| **AfireEditor** | Afire engine's C++ in-engine editor (separate binary) |
+| **AfireEngine** | Native game engine shared library |
 
 ## Solution layout
 
 ```text
-spark-studio/
-├── SparkStudio.sln
+afire-studio/
+├── AfireStudio.sln
 ├── Directory.Build.props
 ├── docs/
 ├── native/
 │   ├── CMakeLists.txt
-│   ├── include/SparkStudioHost.h
-│   └── SparkStudio.NativeHost/
+│   ├── include/AfireStudioHost.h
+│   └── AfireStudio.NativeHost/
 └── src/
-    ├── SparkStudio/               # Avalonia executable
-    ├── SparkStudio.ViewModels/
-    ├── SparkStudio.Application/   # LightMediator handlers
-    ├── SparkStudio.Contracts/     # Commands, EditorWorkspaceMode
-    ├── SparkStudio.Core/          # DTOs, LightMapper, EditorProject
-    └── SparkStudio.Engine/        # ISparkEngineSession, native P/Invoke
+    ├── AfireStudio/               # Avalonia executable
+    ├── AfireStudio.ViewModels/
+    ├── AfireStudio.Application/   # LightMediator handlers
+    ├── AfireStudio.Contracts/     # Commands, EditorWorkspaceMode
+    ├── AfireStudio.Core/          # DTOs, LightMapper, EditorProject
+    └── AfireStudio.Engine/        # IAfireEngineSession, native P/Invoke
 ```
 
 ## Dependency rules
 
 ```text
-SparkStudio → ViewModels, Application, Engine, SkyUI.*, Avalonia
+AfireStudio → ViewModels, Application, Engine, SastrugiUI.*, Avalonia
 
-SparkStudio.ViewModels → Application, Contracts, Core
+AfireStudio.ViewModels → Application, Contracts, Core
 
-SparkStudio.Application → Contracts, Core, Engine, LightMediator
+AfireStudio.Application → Contracts, Core, Engine, LightMediator
 
-SparkStudio.Core → LightMapper
+AfireStudio.Core → LightMapper
 
-SparkStudio.Contracts → LightMediator
+AfireStudio.Contracts → LightMediator
 
-SparkStudio.Engine → Contracts, Spark.Bindings (optional)
+AfireStudio.Engine → Contracts, Afire.Bindings (optional)
 ```
 
 ## External references
@@ -55,30 +55,30 @@ Sibling repositories (clone next to this repo):
 
 | Package | Location |
 |---------|----------|
-| SkyUI | `../skyui/src/...` |
+| SastrugiUI | `../SastrugiUI/src/...` |
 | LightMapper | `../lightmapper/src/LightMapper/` |
 | LightMediator | `../lightmediator/src/LightMediator/` |
-| Spark.Bindings | `../spark/scripting/bindings/generated/Spark.Bindings/` |
+| Afire.Bindings | `../afire-sharp/scripting/bindings/generated/Afire.Bindings/` |
 
 ## Workspace mode flow
 
 ```text
 UI (2D / 3D buttons)
   → SetWorkspaceModeCommand (LightMediator)
-  → WorkspaceStore + ISparkEngineSession.SetWorkspaceModeAsync
-  → sparkstudio_host_set_workspace_mode (native)
+  → WorkspaceStore + IAfireEngineSession.SetWorkspaceModeAsync
+  → afirestudio_host_set_workspace_mode (native)
   → Engine: swap camera, gizmo, component menu filter
   → WorkspaceModeChangedNotification → refresh hierarchy / toolbar
 ```
 
 ## Native host API
 
-See `native/include/SparkStudioHost.h`:
+See `native/include/AfireStudioHost.h`:
 
-- `sparkstudio_host_create` / `destroy`
-- `sparkstudio_host_run_frame`
-- `sparkstudio_host_set_viewport_scissor`
-- `sparkstudio_host_set_workspace_mode` (`2D` | `3D`)
+- `afirestudio_host_create` / `destroy`
+- `afirestudio_host_run_frame`
+- `afirestudio_host_set_viewport_scissor`
+- `afirestudio_host_set_workspace_mode` (`2D` | `3D`)
 
 ## Panel map
 
@@ -92,13 +92,13 @@ See `native/include/SparkStudioHost.h`:
 
 ## Project file
 
-`project.spark` (JSON):
+`project.afire` (JSON):
 
 ```json
 {
-  "format": "spark_project_v1",
+  "format": "afire_project_v1",
   "name": "MyGame",
-  "mainScene": "scenes/main.sparkscene",
+  "mainScene": "scenes/main.afirescene",
   "assetsRoot": "assets"
 }
 ```

@@ -1,4 +1,4 @@
-# Spark Studio documentation
+# Afire Studio documentation
 
 **Start here:** [index.html](./index.html) — product overview, architecture, quick start, and links to detailed docs.
 
@@ -9,7 +9,7 @@
 | [index.html](./index.html) | Product introduction (portfolio layout) |
 | [architecture.html](./architecture.html) | Solution layout, workspace mode, native host API |
 | [roadmap.html](./roadmap.html) | Feature catalog and phased development plan |
-| [gap-analysis.html](./gap-analysis.html) | Gaps in Spark, SkyUI, LightMapper, LightMediator |
+| [gap-analysis.html](./gap-analysis.html) | Gaps in Afire, SastrugiUI, LightMapper, LightMediator |
 
 ## Source layout
 

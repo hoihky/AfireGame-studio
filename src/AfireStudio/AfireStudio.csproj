@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>AfireStudio</RootNamespace>
+    <AssemblyName>AfireStudio</AssemblyName>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Desktop" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(SastrugiUiRoot)/SastrugiUI.Core/SastrugiUI.Core.csproj" />
+    <ProjectReference Include="$(SastrugiUiRoot)/SastrugiUI.Fonts/SastrugiUI.Fonts.csproj" />
+    <ProjectReference Include="$(SastrugiUiRoot)/SastrugiUI.Icons/SastrugiUI.Icons.csproj" />
+    <ProjectReference Include="$(SastrugiUiRoot)/SastrugiUI/SastrugiUI.csproj" />
+    <ProjectReference Include="$(SastrugiUiRoot)/SastrugiUI.Themes.Sastrugi/SastrugiUI.Themes.Sastrugi.csproj" />
+    <ProjectReference Include="$(SastrugiUiRoot)/SastrugiUI.Data/SastrugiUI.Data.csproj" />
+    <ProjectReference Include="..\AfireStudio.Application\AfireStudio.Application.csproj" />
+    <ProjectReference Include="..\AfireStudio.ViewModels\AfireStudio.ViewModels.csproj" />
+    <ProjectReference Include="..\AfireStudio.Engine\AfireStudio.Engine.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(NativeHostAvailable)' == 'true'">
+    <Content Include="$(NativeHostLibrary)">
+      <Link>$(NativeHostLibName)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+</Project>

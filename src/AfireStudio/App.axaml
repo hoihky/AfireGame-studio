@@ -1,0 +1,13 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sastrugi="https://sastrugiui.dev"
+             x:Class="AfireStudio.App"
+             RequestedThemeVariant="Dark"
+             sastrugi:SastrugiThemeProperties.AccentOverride="#4FC3F7">
+
+    <Application.Styles>
+        <FluentTheme />
+        <StyleInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiTheme.axaml" />
+        <StyleInclude Source="avares://SastrugiUI.Data/Themes/SastrugiTheme.WithData.axaml" />
+    </Application.Styles>
+</Application>

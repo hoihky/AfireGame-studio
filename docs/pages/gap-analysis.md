@@ -3,14 +3,14 @@ title: Gap analysis
 order: 30
 ---
 
-# Gap Analysis — Spark, SkyUI, LightMapper, LightMediator
+# Gap Analysis — Afire, SastrugiUI, LightMapper, LightMediator
 
-What each dependency provides versus what **Spark Studio** (2D + 3D Avalonia editor) requires.
+What each dependency provides versus what **Afire Studio** (2D + 3D Avalonia editor) requires.
 
 | Repo | Local path |
 |------|------------|
-| Spark | `../spark` |
-| SkyUI | `../skyui` |
+| Afire | `../afire` |
+| SastrugiUI | `../SastrugiUI` |
 | LightMapper | `../lightmapper` |
 | LightMediator | `../lightmediator` |
 
@@ -20,8 +20,8 @@ What each dependency provides versus what **Spark Studio** (2D + 3D Avalonia edi
 
 | Project | Fit | Critical gaps for 2D **and** 3D editor |
 |---------|-----|----------------------------------------|
-| **Spark** | Strong dual runtime: 2D sprites/tilemaps/physics + 3D forward PBR, skinning, terrain | No managed editor host API; `scripting/` missing locally; incomplete serialization; no `RenderTexture`; C++ `SparkEditor` not reusable from Avalonia |
-| **SkyUI** | Shell, grids, timeline, diagram | No dock workspace, property grid, 3D viewport chrome, gizmo toolbar icons |
+| **Afire** | Strong dual runtime: 2D sprites/tilemaps/physics + 3D forward PBR, skinning, terrain | No managed editor host API; `scripting/` missing locally; incomplete serialization; no `RenderTexture`; C++ `AfireEditor` not reusable from Avalonia |
+| **SastrugiUI** | Shell, grids, timeline, diagram | No dock workspace, property grid, 3D viewport chrome, gizmo toolbar icons |
 | **LightMapper** | Inspector/hierarchy DTO mapping | Assembly-local; no polymorphic component maps |
 | **LightMediator** | Commands, notifications, undo middleware | No built-in undo stack |
 
@@ -29,9 +29,9 @@ What each dependency provides versus what **Spark Studio** (2D + 3D Avalonia edi
 
 ---
 
-## 1. Spark engine
+## 1. Afire engine
 
-### 1.1 What Spark provides (editor-relevant)
+### 1.1 What Afire provides (editor-relevant)
 
 | Area | 2D | 3D |
 |------|----|----|
@@ -40,22 +40,22 @@ What each dependency provides versus what **Spark Studio** (2D + 3D Avalonia edi
 | Physics | Rigidbody2D, layers, queries, triggers | Rigidbody3D, basic colliders, triggers |
 | Animation | `SpriteAnimator`, 2D FSM | `Animator`, skinned glTF |
 | Authoring prototype | Platformer demos | `SceneEditor3DDemo` (pick, gizmo, save) |
-| Serialization | Partial `spark_scene_v4` (~28+/64 kinds) | Same format — mesh, lights, skinned mesh handlers exist |
-| Interop | `SparkInterop.h` — sprite, tilemap, Camera2D, mesh, lights, animator | Same header |
-| Shared lib | `SPARK_BUILD_ENGINE_SHARED` → `SparkEngine` DLL | Same |
+| Serialization | Partial `afire_scene_v4` (~28+/64 kinds) | Same format — mesh, lights, skinned mesh handlers exist |
+| Interop | `AfireInterop.h` — sprite, tilemap, Camera2D, mesh, lights, animator | Same header |
+| Shared lib | `AFIRE_BUILD_ENGINE_SHARED` → `AfireEngine` DLL | Same |
 
 ### 1.2 Critical gaps
 
 | Gap | 2D impact | 3D impact | Mitigation |
 |-----|-----------|-----------|------------|
 | **`scripting/` not in local clone** | No C# API | No C# API | Sync upstream; run `generate-csharp-bindings.sh` |
-| **No external editor host C API** | Cannot drive engine from Avalonia | Same | `SparkStudio.NativeHost` + background thread |
+| **No external editor host C API** | Cannot drive engine from Avalonia | Same | `AfireStudio.NativeHost` + background thread |
 | **No `RenderTexture` / readback** | Can't show viewport in Avalonia `Image` | Same | Phase 2: child native surface or synced GLFW window |
-| **Tilemap / 2D physics serialization** | Scenes don't round-trip | — | Add Spark component handlers |
+| **Tilemap / 2D physics serialization** | Scenes don't round-trip | — | Add Afire component handlers |
 | **Incomplete 3D handler coverage** | — | Terrain, joints, decals, UI canvas missing | Incremental handlers per `SCENE_AND_RENDERING_GAPS.md` |
-| **No asset database** | Manual folder scan | Same | `SparkStudio` project layer (`project.spark`) |
-| **C++ `SparkEditor` separate** | Duplicate effort if not coordinated | Already has 3D gizmo prototype | **Port** `SceneEditor3DDemo` + `EditorApplication` patterns into NativeHost, don't fork logic |
-| **C# surface < C++** | Many 2D kinds | Many 3D kinds | Expand `SparkInterop.h` |
+| **No asset database** | Manual folder scan | Same | `AfireStudio` project layer (`project.afire`) |
+| **C++ `AfireEditor` separate** | Duplicate effort if not coordinated | Already has 3D gizmo prototype | **Port** `SceneEditor3DDemo` + `EditorApplication` patterns into NativeHost, don't fork logic |
+| **C# surface < C++** | Many 2D kinds | Many 3D kinds | Expand `AfireInterop.h` |
 
 ### 1.3 Important gaps (v1 quality)
 
@@ -65,37 +65,37 @@ What each dependency provides versus what **Spark Studio** (2D + 3D Avalonia edi
 | Single `SceneRenderParams` view | No split 2D UI + 3D game camera preview side-by-side |
 | No prefab API | Editor implements file-based prefabs |
 | GPU pick buffer | 3D has `Scene::RaycastPick`; 2D uses bounds — acceptable for v1 |
-| Material asset format | Runtime `MaterialComponent` only — need `.sparkmat` convention |
+| Material asset format | Runtime `MaterialComponent` only — need `.afiremat` convention |
 | Animation editor deps | 3D timeline blocked on `ANIMATION_3D_ROADMAP` M1–M3 |
 
-### 1.4 Recommended Spark upstream work (priority)
+### 1.4 Recommended Afire upstream work (priority)
 
 | P | Task | Unblocks |
 |---|------|----------|
-| P0 | Ship `scripting/` + CI bindings | Entire Spark Studio |
-| P0 | `sparkstudio_host_*` / generic editor host C API | Avalonia embed |
+| P0 | Ship `scripting/` + CI bindings | Entire Afire Studio |
+| P0 | `afirestudio_host_*` / generic editor host C API | Avalonia embed |
 | P0 | Tilemap + 2D physics serialization | 2D save/load |
 | P1 | `RenderTexture` or shared texture handle | True in-panel viewport |
 | P1 | Expose `SceneEditor3DDemo` gizmo service as library API | 3D move gizmo |
 | P1 | Material + terrain serialization handlers | 3D levels |
 | P2 | GPU pick id buffer | Faster 3D selection |
 
-### 1.5 Relationship to Spark C++ SparkEditor
+### 1.5 Relationship to Afire C++ AfireEditor
 
-Spark's in-repo **SparkEditor** (`spark/editor/`, `SPARK_BUILD_EDITOR`) is a **C++ retained-UI** shell with 3D-first milestones. Spark Studio is the **managed, cross-platform** product editor.
+Afire's in-repo **AfireEditor** (`afire_editor/`, `AFIRE_BUILD_EDITOR`) is a **C++ retained-UI** shell with 3D-first milestones. Afire Studio is the **managed, cross-platform** product editor.
 
-| Capability | C++ SparkEditor | Spark Studio |
+| Capability | C++ AfireEditor | Afire Studio |
 |------------|-----------------|--------------|
-| UI toolkit | `spark/ui` | Avalonia + SkyUI |
-| 2D tilemaps | Not planned in C++ editor M0–M3 | **Primary** in Spark Studio M4 |
+| UI toolkit | `afire/ui` | Avalonia + SastrugiUI |
+| 2D tilemaps | Not planned in C++ editor M0–M3 | **Primary** in Afire Studio M4 |
 | 3D gizmos | Prototype in `SceneEditor3DDemo` | Port via NativeHost M2 |
 | Target user | Engine contributors | Game developers |
 
-**Recommendation:** Share **engine services** (serialization, pick, gizmo math) in `spark/editor/` or `spark/scene/` as C++ libraries linked by both hosts — avoid duplicating gizmo/pick code.
+**Recommendation:** Share **engine services** (serialization, pick, gizmo math) in `afire_editor/` or `afire/scene/` as C++ libraries linked by both hosts — avoid duplicating gizmo/pick code.
 
 ---
 
-## 2. SkyUI
+## 2. SastrugiUI
 
 ### 2.1 Useful today
 
@@ -119,9 +119,9 @@ Spark's in-repo **SparkEditor** (`spark/editor/`, `SPARK_BUILD_EDITOR`) is a **C
 | **Toolbar / gizmo icons** | 2D brush, 3D translate/rotate |
 | **Color / gradient picker** | Materials, lights, sprite tint |
 
-### 2.3 SkyUI roadmap alignment
+### 2.3 SastrugiUI roadmap alignment
 
-| SkyUI phase | Spark Studio benefit |
+| SastrugiUI phase | Afire Studio benefit |
 |-------------|---------------------|
 | Essentials: dialogs, nav shell | M0–M1 editor chrome |
 | `SkyPropertyGrid` | M3 inspector |
@@ -136,7 +136,7 @@ No change from 2D-only analysis — still fit for DTO mapping.
 
 | Gap | Mitigation |
 |-----|------------|
-| Assembly-local pairs | POCO bridge in `SparkStudio.Core` |
+| Assembly-local pairs | POCO bridge in `AfireStudio.Core` |
 | Polymorphic `ComponentDto` lists | Per-`ComponentKind` DTO + factory |
 | 3D adds more component shapes | One `[LightMap]` pair per inspector model |
 
@@ -146,7 +146,7 @@ No change from 2D-only analysis — still fit for DTO mapping.
 
 | Gap | Mitigation |
 |-----|------------|
-| No undo stack | `IUndoStack` + middleware in `SparkStudio.Application` |
+| No undo stack | `IUndoStack` + middleware in `AfireStudio.Application` |
 | Mode switch should be undoable | `SetWorkspaceModeCommand` as reversible command (optional) |
 | Coalescing for drag gizmos | Middleware for `MoveEntityCommand` |
 
@@ -162,23 +162,23 @@ No change from 2D-only analysis — still fit for DTO mapping.
 | Risk | Severity | Notes |
 |------|----------|-------|
 | Vulkan + Avalonia embed (macOS) | High | Affects both modes — same host |
-| 2D/3D mode switch without scene reload | Medium | Engine `EditorApplication::SetWorkspaceMode` pattern exists in Spark docs |
-| Duplicate editor code (C++ vs C#) | Medium | Extract shared pick/gizmo to Spark engine |
+| 2D/3D mode switch without scene reload | Medium | Engine `EditorApplication::SetWorkspaceMode` pattern exists in Afire docs |
+| Duplicate editor code (C++ vs C#) | Medium | Extract shared pick/gizmo to Afire engine |
 | Bindings drift | Medium | CI: regenerate `Native.g.cs` |
 
 ---
 
 ## 6. Ownership matrix
 
-| Gap | Owner | Spark Studio workaround |
+| Gap | Owner | Afire Studio workaround |
 |-----|-------|-------------------------|
-| Viewport embed | Spark | NativeHost thread |
-| 3D gizmo / pick | Spark | Port `SceneEditor3DDemo` |
-| 2D tilemap save | Spark | TMX sidecar until handler |
-| Property grid UI | SkyUI + Studio | Custom inspector |
+| Viewport embed | Afire | NativeHost thread |
+| 3D gizmo / pick | Afire | Port `SceneEditor3DDemo` |
+| 2D tilemap save | Afire | TMX sidecar until handler |
+| Property grid UI | SastrugiUI + Studio | Custom inspector |
 | Workspace mode | Studio ✓ | `EditorWorkspaceMode` enum |
 | Undo | Studio | LightMediator middleware |
-| Asset DB | Studio | `project.spark` |
+| Asset DB | Studio | `project.afire` |
 
 ---
 
@@ -186,4 +186,4 @@ No change from 2D-only analysis — still fit for DTO mapping.
 
 - [ROADMAP.md](roadmap.md)
 - [ROADMAP_CSHARP_AND_VIEWPORT.md](./ROADMAP_CSHARP_AND_VIEWPORT.md) — C# API layers + Vulkan viewport embedding (Tracks A & B)
-- Spark: `docs/SPARK_EDITOR_PLAN.md`, `docs/GUI_EDITOR_ROADMAP.md`, `docs/SCENE_AND_RENDERING_GAPS.md`
+- Afire: `docs/AFIRE_EDITOR_PLAN.md`, `docs/GUI_EDITOR_ROADMAP.md`, `docs/SCENE_AND_RENDERING_GAPS.md`

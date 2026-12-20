@@ -9,18 +9,21 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <SkyUiRoot>$(MSBuildThisFileDirectory)../skyui/src</SkyUiRoot>
+    <SastrugiUiRoot>$(MSBuildThisFileDirectory)../SastrugiUI/src</SastrugiUiRoot>
     <LightMapperRoot>$(MSBuildThisFileDirectory)../lightmapper/src</LightMapperRoot>
     <LightMediatorRoot>$(MSBuildThisFileDirectory)../lightmediator/src</LightMediatorRoot>
-    <SparkRoot>$(MSBuildThisFileDirectory)../spark</SparkRoot>
-    <SparkBindingsDir>$(SparkRoot)/scripting/bindings/generated/Spark.Bindings</SparkBindingsDir>
-    <SparkBindingsProject>$(SparkBindingsDir)/Spark.Bindings.csproj</SparkBindingsProject>
-    <SparkBindingsAvailable>false</SparkBindingsAvailable>
-    <SparkBindingsAvailable Condition="Exists('$(SparkBindingsProject)')">true</SparkBindingsAvailable>
+    <!-- Engine C++ checkout (native link / docs). -->
+    <AfireEngineRoot>$(MSBuildThisFileDirectory)../afire</AfireEngineRoot>
+    <!-- C# bindings live in afire-sharp (not the engine tree). -->
+    <AfireSharpRoot>$(MSBuildThisFileDirectory)../afire-sharp</AfireSharpRoot>
+    <AfireBindingsDir>$(AfireSharpRoot)/scripting/bindings/generated/Afire.Bindings</AfireBindingsDir>
+    <AfireBindingsProject>$(AfireBindingsDir)/Afire.Bindings.csproj</AfireBindingsProject>
+    <AfireBindingsAvailable>false</AfireBindingsAvailable>
+    <AfireBindingsAvailable Condition="Exists('$(AfireBindingsProject)')">true</AfireBindingsAvailable>
     <NativeHostBuildDir>$(MSBuildThisFileDirectory)native/build</NativeHostBuildDir>
-    <NativeHostLibName Condition="$([MSBuild]::IsOSPlatform('OSX'))">SparkStudio.NativeHost.dylib</NativeHostLibName>
-    <NativeHostLibName Condition="$([MSBuild]::IsOSPlatform('Windows'))">SparkStudio.NativeHost.dll</NativeHostLibName>
-    <NativeHostLibName Condition="'$(NativeHostLibName)' == ''">SparkStudio.NativeHost.so</NativeHostLibName>
+    <NativeHostLibName Condition="$([MSBuild]::IsOSPlatform('OSX'))">AfireStudio.NativeHost.dylib</NativeHostLibName>
+    <NativeHostLibName Condition="$([MSBuild]::IsOSPlatform('Windows'))">AfireStudio.NativeHost.dll</NativeHostLibName>
+    <NativeHostLibName Condition="'$(NativeHostLibName)' == ''">AfireStudio.NativeHost.so</NativeHostLibName>
     <NativeHostLibrary>$(NativeHostBuildDir)/$(NativeHostLibName)</NativeHostLibrary>
     <NativeHostAvailable>false</NativeHostAvailable>
     <NativeHostAvailable Condition="Exists('$(NativeHostLibrary)')">true</NativeHostAvailable>

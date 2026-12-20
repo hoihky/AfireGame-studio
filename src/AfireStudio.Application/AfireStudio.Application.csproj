@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>AfireStudio.Application</RootNamespace>
+    <AssemblyName>AfireStudio.Application</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(LightMediatorRoot)/LightMediator/LightMediator.csproj" />
+    <ProjectReference Include="..\AfireStudio.Contracts\AfireStudio.Contracts.csproj" />
+    <ProjectReference Include="..\AfireStudio.Core\AfireStudio.Core.csproj" />
+    <ProjectReference Include="..\AfireStudio.Engine\AfireStudio.Engine.csproj" />
+  </ItemGroup>
+</Project>

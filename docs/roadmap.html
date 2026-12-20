@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Development roadmap · Spark Studio</title>
-  <meta name="description" content="Cross-platform C# Avalonia game editor for 2D and 3D games on the Spark engine">
+  <title>Development roadmap · Afire Studio</title>
+  <meta name="description" content="Cross-platform C# Avalonia game editor for 2D and 3D games on the Afire engine">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -19,12 +19,12 @@
       
             <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
             
-      <a href="index.html" class="brand">Spark Studio</a>
+      <a href="index.html" class="brand">Afire Studio</a>
       <nav class="topbar-nav" aria-label="Primary">
         
                 <a href="index.html">Home</a>
                 
-        <a href="https://github.com/hoihky/spark-studio" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hoihky/afire-studio" target="_blank" rel="noopener">GitHub</a>
       </nav>
       
             <div class="search-wrap">
@@ -75,11 +75,11 @@
               <header class="doc-header">
                 <h1>Development roadmap</h1>
               </header>
-              <div class="doc-body"><h1 id="spark-studio-features-development-roadmap">Spark Studio — Features &amp; Development Roadmap</h1>
-<p>A <strong>C# Avalonia</strong> game editor for <strong>2D and 3D</strong> games built on the <a href="https://github.com/hoihky/spark">Spark</a> engine. Editor UI uses <a href="https://github.com/hoihky/skyui">SkyUI</a>; application logic uses <a href="https://github.com/hoihky/lightmediator">LightMediator</a> and <a href="https://github.com/hoihky/lightmapper">LightMapper</a>. Spark runs as a <strong>native shared library</strong> (<code>SparkEngine</code> + <code>SparkInterop</code>) hosted by <code>SparkStudio.NativeHost</code>.</p>
+              <div class="doc-body"><h1 id="afire-studio-features-development-roadmap">Afire Studio — Features &amp; Development Roadmap</h1>
+<p>A <strong>C# Avalonia</strong> game editor for <strong>2D and 3D</strong> games built on the <a href="https://github.com/hoihky/AfireGame">Afire</a> engine. Editor UI uses <a href="https://github.com/hoihky/SastrugiUI">SastrugiUI</a>; application logic uses <a href="https://github.com/hoihky/lightmediator">LightMediator</a> and <a href="https://github.com/hoihky/lightmapper">LightMapper</a>. Afire runs as a <strong>native shared library</strong> (<code>AfireEngine</code> + <code>AfireInterop</code>) hosted by <code>AfireStudio.NativeHost</code>.</p>
 <p><strong>Status:</strong> Draft for review and approval.</p>
 <blockquote class="blockquote">
-<p><strong>Naming:</strong> This product is <strong>Spark Studio</strong> (managed Avalonia editor). Spark's in-engine C++ executable remains <strong>SparkEditor</strong> — complementary, not replaced.</p>
+<p><strong>Naming:</strong> This product is <strong>Afire Studio</strong> (managed Avalonia editor). Afire's in-engine C++ executable remains <strong>AfireEditor</strong> — complementary, not replaced.</p>
 </blockquote>
 <blockquote class="blockquote">
 <p><strong>Critical path:</strong> The two engine gaps blocking Studio — <strong>C# API</strong> and <strong>Vulkan viewport embedding</strong> — are detailed in <a href="./ROADMAP_CSHARP_AND_VIEWPORT.md">ROADMAP_CSHARP_AND_VIEWPORT.md</a> (Tracks A &amp; B).</p>
@@ -99,8 +99,8 @@
 <td>One editor for 2D platformers, top-down games, and 3D action/FPS — switch workspace mode without changing tools.</td>
 </tr>
 <tr>
-<td><strong>Spark-native</strong></td>
-<td>Scenes map directly to Spark ECS (<code>GameWorld</code>, sprites, tilemaps, meshes, lights, physics, animation).</td>
+<td><strong>Afire-native</strong></td>
+<td>Scenes map directly to Afire ECS (<code>GameWorld</code>, sprites, tilemaps, meshes, lights, physics, animation).</td>
 </tr>
 <tr>
 <td><strong>Professional workflow</strong></td>
@@ -108,7 +108,7 @@
 </tr>
 <tr>
 <td><strong>Scripting-ready</strong></td>
-<td>Game logic in C# (<code>Spark.Scripting</code>) or C++; editor orchestrates build + play-in-editor.</td>
+<td>Game logic in C# (<code>Afire.Scripting</code>) or C++; editor orchestrates build + play-in-editor.</td>
 </tr>
 </tbody>
 </table>
@@ -117,24 +117,24 @@
 <li>Node-based shader / material graphs.</li>
 <li>Visual scripting.</li>
 <li>Full parity with Unity/Unreal toolchains on day one.</li>
-<li>Replacing Spark's lightweight C++ <code>SparkEditor</code> (can share patterns, not code).</li>
+<li>Replacing Afire's lightweight C++ <code>AfireEditor</code> (can share patterns, not code).</li>
 </ul>
 <hr>
 <h2 id="architecture">2. Architecture</h2>
 <pre><code class="language-text">┌──────────────────────────────────────────────────────────────────────┐
-│  SparkStudio (Avalonia + SkyUI)                                      │
+│  AfireStudio (Avalonia + SastrugiUI)                                      │
 │  ┌─────────────┬──────────────────────────────┬──────────────────┐   │
 │  │ Hierarchy   │  Scene viewport (2D / 3D)    │  Inspector       │   │
-│  │ Project     │  [Spark Vulkan render]       │  Tilemap / Mat    │   │
+│  │ Project     │  [Afire Vulkan render]       │  Tilemap / Mat    │   │
 │  │ Console     │                              │  Animation       │   │
 │  └─────────────┴──────────────────────────────┴──────────────────┘   │
 ├──────────────────────────────────────────────────────────────────────┤
-│  SparkStudio.Application — LightMediator commands, undo, services     │
-│  SparkStudio.Core — domain DTOs + LightMapper                         │
+│  AfireStudio.Application — LightMediator commands, undo, services     │
+│  AfireStudio.Core — domain DTOs + LightMapper                         │
 ├──────────────────────────────────────────────────────────────────────┤
-│  SparkStudio.Engine → Spark.Bindings → SparkInterop (C ABI)          │
+│  AfireStudio.Engine → Afire.Bindings → AfireInterop (C ABI)          │
 ├──────────────────────────────────────────────────────────────────────┤
-│  SparkStudio.NativeHost.dylib → SparkEngine.dylib                    │
+│  AfireStudio.NativeHost.dylib → AfireEngine.dylib                    │
 └──────────────────────────────────────────────────────────────────────┘
 </code></pre>
 <h3 id="workspace-modes">Workspace modes</h3>
@@ -177,7 +177,7 @@
 <tbody>
 <tr>
 <td>PRJ-01</td>
-<td>New / open / save <code>project.spark</code></td>
+<td>New / open / save <code>project.afire</code></td>
 <td>P0</td>
 </tr>
 <tr>
@@ -192,12 +192,12 @@
 </tr>
 <tr>
 <td>PRJ-04</td>
-<td>GUID references + <code>.sparkscene</code> / <code>.sparkmat</code> assets</td>
+<td>GUID references + <code>.afirescene</code> / <code>.afiremat</code> assets</td>
 <td>P1</td>
 </tr>
 <tr>
 <td>PRJ-05</td>
-<td>Export game build (C# + <code>SparkScriptHost</code>)</td>
+<td>Export game build (C# + <code>AfireScriptHost</code>)</td>
 <td>P2</td>
 </tr>
 </tbody>
@@ -229,7 +229,7 @@
 </tr>
 <tr>
 <td>HIE-04</td>
-<td>Prefabs (<code>.sparkprefab</code>)</td>
+<td>Prefabs (<code>.afireprefab</code>)</td>
 <td>P1</td>
 </tr>
 </tbody>
@@ -441,7 +441,7 @@
 <tbody>
 <tr>
 <td>ANM-01</td>
-<td>2D sprite clip scrubber (<code>VideoTimeline</code> / SkyUI)</td>
+<td>2D sprite clip scrubber (<code>VideoTimeline</code> / SastrugiUI)</td>
 <td>P1</td>
 </tr>
 <tr>
@@ -524,14 +524,14 @@
 <h2 id="development-roadmap">4. Development roadmap</h2>
 <h3 id="phase-0-foundation-weeks-13-in-progress">Phase 0 — Foundation (weeks 1–3) ✓ in progress</h3>
 <ul>
-<li>SparkStudio solution, SkyUI shell, LightMediator + LightMapper wired</li>
+<li>AfireStudio solution, SastrugiUI shell, LightMediator + LightMapper wired</li>
 <li><strong>2D / 3D workspace toggle</strong> (UI + stub hierarchy)</li>
 <li>Native host C ABI stub</li>
 </ul>
 <h3 id="phase-1-project-scene-io-weeks-47">Phase 1 — Project &amp; scene I/O (weeks 4–7)</h3>
 <ul>
-<li><code>project.spark</code> + templates (2D platformer, 3D empty + sun)</li>
-<li>Load/save <code>spark_scene_v4</code> via C# bindings</li>
+<li><code>project.afire</code> + templates (2D platformer, 3D empty + sun)</li>
+<li>Load/save <code>afire_scene_v4</code> via C# bindings</li>
 <li>Project browser panel</li>
 </ul>
 <h3 id="phase-2-viewport-core-weeks-814">Phase 2 — Viewport core (weeks 8–14)</h3>
@@ -557,7 +557,7 @@
 <ul>
 <li>Material editor panel</li>
 <li>3D physics collider authoring</li>
-<li>Skinned mesh + animation scrubber (when Spark animation API ready)</li>
+<li>Skinned mesh + animation scrubber (when Afire animation API ready)</li>
 </ul>
 <h3 id="phase-6-pie-scripting-ship-weeks-3238">Phase 6 — PIE, scripting, ship (weeks 32–38)</h3>
 <ul>
@@ -612,7 +612,7 @@
 <th>Feature</th>
 <th>Godot 4</th>
 <th>Unity</th>
-<th>Spark Studio (target)</th>
+<th>Afire Studio (target)</th>
 </tr>
 </thead>
 <tbody>
@@ -644,7 +644,7 @@
 <td>C# gameplay</td>
 <td>No</td>
 <td>Yes</td>
-<td>Yes (Spark.Scripting)</td>
+<td>Yes (Afire.Scripting)</td>
 </tr>
 <tr>
 <td>Material graph</td>
@@ -658,10 +658,10 @@
 <h2 id="approval-checklist">7. Approval checklist</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input disabled="disabled" type="checkbox"> 2D + 3D scope and milestone ordering approved</li>
-<li class="task-list-item"><input disabled="disabled" type="checkbox"> <strong>Spark Studio</strong> product name approved (vs. folder rename from <code>spark-2deditor</code>)</li>
-<li class="task-list-item"><input disabled="disabled" type="checkbox"> <code>project.spark</code> format approved</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox"> <strong>Afire Studio</strong> product name approved (vs. folder rename from <code>afire-2deditor</code>)</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox"> <code>project.afire</code> format approved</li>
 <li class="task-list-item"><input disabled="disabled" type="checkbox"> Avalonia + native viewport approach accepted for v1</li>
-<li class="task-list-item"><input disabled="disabled" type="checkbox"> Relationship to Spark C++ <code>SparkEditor</code> documented (complementary)</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox"> Relationship to Afire C++ <code>AfireEditor</code> documented (complementary)</li>
 </ul>
 <hr>
 <h2 id="related">Related</h2>
@@ -672,7 +672,7 @@
 </ul>
 </div>
               <footer class="doc-footer">
-                <p>Spark Studio documentation · <a href="https://github.com/hoihky/spark-studio">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
+                <p>Afire Studio documentation · <a href="https://github.com/hoihky/afire-studio">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
               </footer>
             </article>
     
@@ -682,7 +682,7 @@
                   <ul>
                     
                         <li class="toc-h1">
-                          <a href="#spark-studio-features-development-roadmap">Spark Studio — Features & Development Roadmap</a>
+                          <a href="#afire-studio-features-development-roadmap">Afire Studio — Features & Development Roadmap</a>
                         </li>
                         
                         <li class="toc-h2">

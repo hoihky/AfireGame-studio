@@ -1,34 +1,34 @@
 cmake_minimum_required(VERSION 3.28)
-project(SparkStudio.NativeHost LANGUAGES CXX)
+project(AfireStudio.NativeHost LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-option(SPARK_ROOT "Path to the Spark engine repository" "")
+option(AFIRE_ENGINE_ROOT "Path to the Afire engine repository" "")
 
-add_library(SparkStudio.NativeHost SHARED
-    SparkStudio.NativeHost/SparkStudioHost.cpp
+add_library(AfireStudio.NativeHost SHARED
+    AfireStudio.NativeHost/AfireStudioHost.cpp
 )
 
-target_include_directories(SparkStudio.NativeHost
+target_include_directories(AfireStudio.NativeHost
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
-target_compile_definitions(SparkStudio.NativeHost PRIVATE SPARKSTUDIO_HOST_EXPORTS)
+target_compile_definitions(AfireStudio.NativeHost PRIVATE AFIRESTUDIO_HOST_EXPORTS)
 
-set_target_properties(SparkStudio.NativeHost PROPERTIES
-    OUTPUT_NAME SparkStudio.NativeHost
+set_target_properties(AfireStudio.NativeHost PROPERTIES
+    OUTPUT_NAME AfireStudio.NativeHost
     PREFIX ""
 )
 
-if(SPARK_ROOT)
-    message(STATUS "SPARK_ROOT=${SPARK_ROOT} — wire SparkEngine link in a follow-up change.")
-    # Example once Spark is built shared:
-    # find_library(SPARK_ENGINE SparkEngine PATHS ${SPARK_ROOT}/build-shared NO_DEFAULT_PATH)
-    # target_link_libraries(SparkStudio.NativeHost PRIVATE ${SPARK_ENGINE})
+if(AFIRE_ENGINE_ROOT)
+    message(STATUS "AFIRE_ENGINE_ROOT=${AFIRE_ENGINE_ROOT} — wire AfireEngine link in a follow-up change.")
+    # Example once Afire is built shared:
+    # find_library(AFIRE_ENGINE AfireEngine PATHS ${AFIRE_ENGINE_ROOT}/build-shared NO_DEFAULT_PATH)
+    # target_link_libraries(AfireStudio.NativeHost PRIVATE ${AFIRE_ENGINE})
 endif()
 
 if(APPLE)
-    set_target_properties(SparkStudio.NativeHost PROPERTIES MACOSX_RPATH ON)
+    set_target_properties(AfireStudio.NativeHost PROPERTIES MACOSX_RPATH ON)
 endif()

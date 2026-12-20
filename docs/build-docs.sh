@@ -16,9 +16,9 @@ dotnet run --project "$MDWEB_CLI" -- \
   --source "$DOC_DIR/pages" \
   --output "$BUILD_DIR" \
   --theme "$DOC_DIR/theme" \
-  --title "Spark Studio" \
-  --description "Cross-platform C# Avalonia game editor for 2D and 3D games on the Spark engine" \
-  --footer "<p>Spark Studio documentation · <a href=\"https://github.com/hoihky/spark-studio\">GitHub</a> · Generated with <a href=\"https://github.com/hoihky/MDWeb\">MDWeb</a></p>" \
+  --title "Afire Studio" \
+  --description "Cross-platform C# Avalonia game editor for 2D and 3D games on the Afire engine" \
+  --footer "<p>Afire Studio documentation · <a href=\"https://github.com/hoihky/afire-studio\">GitHub</a> · Generated with <a href=\"https://github.com/hoihky/MDWeb\">MDWeb</a></p>" \
   --no-fix-markdown-links
 
 mkdir -p "$DOC_DIR/assets"

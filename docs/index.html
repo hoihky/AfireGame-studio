@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Home · Spark Studio</title>
-  <meta name="description" content="Cross-platform C# Avalonia game editor for 2D and 3D games on the Spark engine">
+  <title>Home · Afire Studio</title>
+  <meta name="description" content="Cross-platform C# Avalonia game editor for 2D and 3D games on the Afire engine">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
   <div class="site">
     <header class="topbar">
       
-      <a href="index.html" class="brand">Spark Studio</a>
+      <a href="index.html" class="brand">Afire Studio</a>
       <nav class="topbar-nav" aria-label="Primary">
         
                 <a href="#overview">Overview</a>
@@ -24,7 +24,7 @@
                 <a href="#architecture">Architecture</a>
                 <a href="#docs">Docs</a>
                 
-        <a href="https://github.com/hoihky/spark-studio" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hoihky/afire-studio" target="_blank" rel="noopener">GitHub</a>
       </nav>
       
     </header>
@@ -35,22 +35,22 @@
             <div class="hero" id="top">
   <div class="hero-mark" aria-hidden="true">SS</div>
   <div class="hero-text">
-    <h1>Spark Studio</h1>
+    <h1>Afire Studio</h1>
     <p class="hero-tagline">
       A cross-platform <strong>C# Avalonia</strong> game editor for <strong>2D and 3D</strong> games
-      built on the <a href="https://github.com/hoihky/spark">Spark</a> engine — one workspace for
+      built on the <a href="https://github.com/hoihky/AfireGame">Afire</a> engine — one workspace for
       platformers, top-down games, and 3D action levels without switching tools.
     </p>
     <ul class="skill-list" aria-label="Technologies">
       <li>Avalonia 12</li>
       <li>.NET 10</li>
-      <li>SkyUI</li>
+      <li>SastrugiUI</li>
       <li>LightMediator</li>
       <li>2D + 3D</li>
       <li>MIT</li>
     </ul>
     <div class="hero-links">
-      <a href="https://github.com/hoihky/spark-studio" target="_blank" rel="noopener">GitHub repository ↗</a>
+      <a href="https://github.com/hoihky/afire-studio" target="_blank" rel="noopener">GitHub repository ↗</a>
       <a href="#quick-start">Quick start</a>
       <a href="#architecture">Architecture</a>
       <a href="#docs">Documentation</a>
@@ -58,34 +58,34 @@
   </div>
 </div>
 <p class="disclaimer">
-  <strong>Disclaimer:</strong> Spark Studio is an experimental, work-in-progress prototype.
+  <strong>Disclaimer:</strong> Afire Studio is an experimental, work-in-progress prototype.
   Features are incomplete, the native viewport is not production-ready, and build steps may change.
   Not recommended for production game authoring yet.
 </p>
 <h2 id="overview">Overview</h2>
-<p>Spark Studio is the <strong>managed, cross-platform</strong> authoring product for Spark. It complements Spark's
-in-engine C++ <strong>SparkEditor</strong> — same engine services, different UI shell.</p>
+<p>Afire Studio is the <strong>managed, cross-platform</strong> authoring product for Afire. It complements Afire's
+in-engine C++ <strong>AfireEditor</strong> — same engine services, different UI shell.</p>
 <div class="pillar-grid">
   <article class="pillar-card"><h3>Unified authoring</h3><p>Switch 2D / 3D workspace mode without changing project file, hierarchy, or asset browser.</p></article>
-  <article class="pillar-card"><h3>Spark-native</h3><p>Scenes map to Spark ECS — sprites, tilemaps, meshes, lights, physics, and animation.</p></article>
+  <article class="pillar-card"><h3>Afire-native</h3><p>Scenes map to Afire ECS — sprites, tilemaps, meshes, lights, physics, and animation.</p></article>
   <article class="pillar-card"><h3>Professional workflow</h3><p>Docked panels, undo/redo, play-in-editor, and asset pipeline on the roadmap toward Godot/Unity entry workflow.</p></article>
-  <article class="pillar-card"><h3>Scripting-ready</h3><p>Game logic in C# (<code>Spark.Scripting</code>) or C++; the editor orchestrates build and play-in-editor.</p></article>
+  <article class="pillar-card"><h3>Scripting-ready</h3><p>Game logic in C# (<code>Afire.Scripting</code>) or C++; the editor orchestrates build and play-in-editor.</p></article>
 </div>
 <h2 id="architecture">Architecture</h2>
 <pre><code class="language-text">┌──────────────────────────────────────────────────────────────────────┐
-│  SparkStudio (Avalonia + SkyUI)                                      │
+│  AfireStudio (Avalonia + SastrugiUI)                                      │
 │  ┌─────────────┬──────────────────────────────┬──────────────────┐   │
 │  │ Hierarchy   │  Scene viewport (2D / 3D)    │  Inspector       │   │
-│  │ Project     │  [Spark Vulkan render]       │  Tilemap / Mat    │   │
+│  │ Project     │  [Afire Vulkan render]       │  Tilemap / Mat    │   │
 │  │ Console     │                              │  Animation       │   │
 │  └─────────────┴──────────────────────────────┴──────────────────┘   │
 ├──────────────────────────────────────────────────────────────────────┤
-│  SparkStudio.Application — LightMediator commands, undo, services     │
-│  SparkStudio.Core — domain DTOs + LightMapper                         │
+│  AfireStudio.Application — LightMediator commands, undo, services     │
+│  AfireStudio.Core — domain DTOs + LightMapper                         │
 ├──────────────────────────────────────────────────────────────────────┤
-│  SparkStudio.Engine → Spark.Bindings → SparkInterop (C ABI)          │
+│  AfireStudio.Engine → Afire.Bindings → AfireInterop (C ABI)          │
 ├──────────────────────────────────────────────────────────────────────┤
-│  SparkStudio.NativeHost → SparkEngine (shared library)               │
+│  AfireStudio.NativeHost → AfireEngine (shared library)               │
 └──────────────────────────────────────────────────────────────────────┘
 </code></pre>
 <table class="table">
@@ -97,8 +97,8 @@ in-engine C++ <strong>SparkEditor</strong> — same engine services, different U
 </thead>
 <tbody>
 <tr>
-<td><strong>SparkStudio</strong></td>
-<td>Avalonia executable, SkyUI chrome, docked editor panels</td>
+<td><strong>AfireStudio</strong></td>
+<td>Avalonia executable, SastrugiUI chrome, docked editor panels</td>
 </tr>
 <tr>
 <td><strong>Application</strong></td>
@@ -106,24 +106,24 @@ in-engine C++ <strong>SparkEditor</strong> — same engine services, different U
 </tr>
 <tr>
 <td><strong>Engine</strong></td>
-<td><code>ISparkEngineSession</code>, native host P/Invoke, optional Spark.Bindings</td>
+<td><code>IAfireEngineSession</code>, native host P/Invoke, optional Afire.Bindings</td>
 </tr>
 <tr>
 <td><strong>NativeHost</strong></td>
-<td><code>sparkstudio_host_*</code> C API — frame loop, viewport scissor, workspace mode</td>
+<td><code>afirestudio_host_*</code> C API — frame loop, viewport scissor, workspace mode</td>
 </tr>
 </tbody>
 </table>
 <p>See <a href="architecture.html">Architecture</a> for solution layout, dependency rules, and panel map.</p>
 <h2 id="quick-start">Quick start</h2>
-<p><strong>Prerequisites:</strong> .NET 10 SDK, CMake 3.28+, sibling repos (<code>spark</code>, <code>skyui</code>, <code>lightmapper</code>, <code>lightmediator</code>).</p>
-<pre><code class="language-bash">dotnet build SparkStudio.sln
-dotnet run --project src/SparkStudio/SparkStudio.csproj
+<p><strong>Prerequisites:</strong> .NET 10 SDK, CMake 3.28+, sibling repos (<code>afire</code>, <code>sastrugiui</code>, <code>lightmapper</code>, <code>lightmediator</code>).</p>
+<pre><code class="language-bash">dotnet build AfireStudio.sln
+dotnet run --project src/AfireStudio/AfireStudio.csproj
 </code></pre>
-<p>Build the native host stub (optional — enables <code>NativeSparkEngineSession</code> when the library is present):</p>
+<p>Build the native host stub (optional — enables <code>NativeAfireEngineSession</code> when the library is present):</p>
 <pre><code class="language-bash">./build-native-host.sh
 </code></pre>
-<p>Use <strong>2D / 3D</strong> toolbar buttons to switch workspace mode. <strong>Open sample project</strong> creates a temporary <code>project.spark</code>.</p>
+<p>Use <strong>2D / 3D</strong> toolbar buttons to switch workspace mode. <strong>Open sample project</strong> creates a temporary <code>project.afire</code>.</p>
 <h2 id="workspace-modes">Workspace modes</h2>
 <table class="table">
 <thead>
@@ -209,14 +209,14 @@ dotnet run --project src/SparkStudio/SparkStudio.csproj
 </tr>
 <tr>
 <td><a href="gap-analysis.html">Gap analysis</a></td>
-<td>Spark, SkyUI, LightMapper, LightMediator gaps</td>
+<td>Afire, SastrugiUI, LightMapper, LightMediator gaps</td>
 </tr>
 <tr>
-<td><a href="https://github.com/hoihky/spark">Spark engine</a></td>
+<td><a href="https://github.com/hoihky/AfireGame">Afire engine</a></td>
 <td>C++23 Vulkan game engine</td>
 </tr>
 <tr>
-<td><a href="https://github.com/hoihky/skyui">SkyUI</a></td>
+<td><a href="https://github.com/hoihky/SastrugiUI">SastrugiUI</a></td>
 <td>Avalonia UI library used by the editor shell</td>
 </tr>
 </tbody>
@@ -231,11 +231,11 @@ dotnet run --project src/SparkStudio/SparkStudio.csproj
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/hoihky/spark">Spark</a></td>
-<td>Game engine runtime (<code>SparkEngine</code> shared library)</td>
+<td><a href="https://github.com/hoihky/AfireGame">Afire</a></td>
+<td>Game engine runtime (<code>AfireEngine</code> shared library)</td>
 </tr>
 <tr>
-<td><a href="https://github.com/hoihky/skyui">SkyUI</a></td>
+<td><a href="https://github.com/hoihky/SastrugiUI">SastrugiUI</a></td>
 <td>Editor UI toolkit</td>
 </tr>
 <tr>
@@ -254,7 +254,7 @@ dotnet run --project src/SparkStudio/SparkStudio.csproj
 </table>
 
             <footer class="site-footer doc-footer">
-              <p>Spark Studio documentation · <a href="https://github.com/hoihky/spark-studio">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
+              <p>Afire Studio documentation · <a href="https://github.com/hoihky/afire-studio">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
             </footer>
           </div>
           

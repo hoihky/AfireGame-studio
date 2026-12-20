@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>AfireStudio.Engine</RootNamespace>
+    <AssemblyName>AfireStudio.Engine</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <!-- AfireEngineRoot / AfireSharpRoot / AfireBindings* resolved in Directory.Build.props. -->
+  <PropertyGroup Condition="'$(AfireSharpRoot)' == ''">
+    <AfireEngineRoot>$(MSBuildThisFileDirectory)../../../afire</AfireEngineRoot>
+    <AfireSharpRoot>$(MSBuildThisFileDirectory)../../../afire-sharp</AfireSharpRoot>
+    <AfireBindingsDir>$(AfireSharpRoot)/scripting/bindings/generated/Afire.Bindings</AfireBindingsDir>
+    <AfireBindingsProject>$(AfireBindingsDir)/Afire.Bindings.csproj</AfireBindingsProject>
+    <AfireBindingsAvailable>false</AfireBindingsAvailable>
+    <AfireBindingsAvailable Condition="Exists('$(AfireBindingsProject)')">true</AfireBindingsAvailable>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(AfireBindingsAvailable)' == 'true'">
+    <DefineConstants>$(DefineConstants);AFIRE_BINDINGS_AVAILABLE</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(NativeHostAvailable)' == 'true'">
+    <DefineConstants>$(DefineConstants);NATIVE_HOST_AVAILABLE</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AfireStudio.Contracts\AfireStudio.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(AfireBindingsAvailable)' == 'true'">
+    <ProjectReference Include="$(AfireBindingsProject)" />
+    <Compile Remove="Stubs/**" />
+  </ItemGroup>
+
+  <Target Name="LogAfireBindingsAvailability" BeforeTargets="Build">
+    <Message
+      Importance="high"
+      Text="Afire.Bindings available: $(AfireBindingsAvailable) ($(AfireBindingsProject))" />
+    <Message
+      Importance="high"
+      Text="AfireStudio.NativeHost available: $(NativeHostAvailable) ($(NativeHostLibrary))" />
+  </Target>
+</Project>
