@@ -102,6 +102,29 @@ Use **2D / 3D** toolbar buttons to switch workspace mode. **Open sample project*
 
 Mode switches update the viewport controller, add-component menu filter, gizmo behavior, and new-scene templates — while sharing the same project file, hierarchy, undo stack, and asset browser.
 
+## Look and feel — ForgeEmber
+
+Afire Studio opts into SastrugiUI’s **ForgeEmber** preset: charcoal IDE chrome (`#0E0E10`–`#24242C`), ember accent (`#FF6A3D`), compact density, and 6–10px control radii — not the consumer ContentFirstDark pills/purple Aurora look.
+
+Mockups used as the visual target (see `docs/design/forge-ember/`):
+
+<div class="showcase-grid" aria-label="ForgeEmber design mockups">
+  <figure class="showcase-card showcase-card-wide">
+    <img src="design/forge-ember/forge-ember-studio-shell.jpg" alt="ForgeEmber Studio shell mockup — charcoal chrome, ember accent, docked Hierarchy Viewport Inspector" width="1280" height="720" loading="lazy" decoding="async">
+    <figcaption><strong>Studio shell</strong> Viewport-first layout with quiet dock chrome and ember selection cues.</figcaption>
+  </figure>
+  <figure class="showcase-card">
+    <img src="design/forge-ember/forge-ember-controls.jpg" alt="ForgeEmber control chrome mockup — dense buttons, fields, and tabs" width="1280" height="720" loading="lazy" decoding="async">
+    <figcaption><strong>Controls</strong> Flat fields and 8px radii for tool UI density.</figcaption>
+  </figure>
+  <figure class="showcase-card">
+    <img src="design/forge-ember/compare-aurora-vs-forge-ember.jpg" alt="Comparison of ContentFirstDark Aurora purple versus ForgeEmber charcoal and ember" width="1280" height="720" loading="lazy" decoding="async">
+    <figcaption><strong>vs ContentFirstDark</strong> Aurora violet / pills (left) vs ForgeEmber charcoal / ember (right).</figcaption>
+  </figure>
+</div>
+
+Design notes: [ForgeEmber.md](design/forge-ember/ForgeEmber.md) · [PLAN.md](design/forge-ember/PLAN.md)
+
 ## Milestones {#milestones}
 
 | Milestone | Outcome |
@@ -123,6 +146,7 @@ Full feature catalog and phased plan: [Development roadmap](roadmap.md).
 | [Architecture](architecture.md) | Solution layout, workspace mode flow, native host API |
 | [Development roadmap](roadmap.md) | Feature catalog, phases, milestones |
 | [Gap analysis](gap-analysis.md) | Afire, SastrugiUI, LightMapper, LightMediator gaps |
+| [ForgeEmber mockups](design/forge-ember/) | Studio look &amp; feel target (shell, controls, compare) |
 | [Afire engine](https://github.com/hoihky/AfireGame) | C++23 Vulkan game engine |
 | [SastrugiUI](https://github.com/hoihky/SastrugiUI) | Avalonia UI library used by the editor shell |
 

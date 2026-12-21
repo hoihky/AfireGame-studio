@@ -22,9 +22,10 @@
                 <a href="#overview">Overview</a>
                 <a href="#quick-start">Quick start</a>
                 <a href="#architecture">Architecture</a>
+                <a href="#look-and-feel-forgeember">Look &amp; feel</a>
                 <a href="#docs">Docs</a>
                 
-        <a href="https://github.com/hoihky/afire-studio" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hoihky/AfireGame-studio" target="_blank" rel="noopener">GitHub</a>
       </nav>
       
     </header>
@@ -150,6 +151,24 @@ dotnet run --project src/AfireStudio/AfireStudio.csproj
 </tbody>
 </table>
 <p>Mode switches update the viewport controller, add-component menu filter, gizmo behavior, and new-scene templates — while sharing the same project file, hierarchy, undo stack, and asset browser.</p>
+<h2 id="look-and-feel-forgeember">Look and feel — ForgeEmber</h2>
+<p>Afire Studio opts into SastrugiUI’s <strong>ForgeEmber</strong> preset: charcoal IDE chrome (<code>#0E0E10</code>–<code>#24242C</code>), ember accent (<code>#FF6A3D</code>), compact density, and 6–10px control radii — not the consumer ContentFirstDark pills/purple Aurora look.</p>
+<p>Mockups used as the visual target (see <code>docs/design/forge-ember/</code>):</p>
+<div class="showcase-grid" aria-label="ForgeEmber design mockups">
+  <figure class="showcase-card showcase-card-wide">
+    <img src="design/forge-ember/forge-ember-studio-shell.jpg" alt="ForgeEmber Studio shell mockup — charcoal chrome, ember accent, docked Hierarchy Viewport Inspector" width="1280" height="720" loading="lazy" decoding="async">
+    <figcaption><strong>Studio shell</strong> Viewport-first layout with quiet dock chrome and ember selection cues.</figcaption>
+  </figure>
+  <figure class="showcase-card">
+    <img src="design/forge-ember/forge-ember-controls.jpg" alt="ForgeEmber control chrome mockup — dense buttons, fields, and tabs" width="1280" height="720" loading="lazy" decoding="async">
+    <figcaption><strong>Controls</strong> Flat fields and 8px radii for tool UI density.</figcaption>
+  </figure>
+  <figure class="showcase-card">
+    <img src="design/forge-ember/compare-aurora-vs-forge-ember.jpg" alt="Comparison of ContentFirstDark Aurora purple versus ForgeEmber charcoal and ember" width="1280" height="720" loading="lazy" decoding="async">
+    <figcaption><strong>vs ContentFirstDark</strong> Aurora violet / pills (left) vs ForgeEmber charcoal / ember (right).</figcaption>
+  </figure>
+</div>
+<p>Design notes: <a href="design/forge-ember/ForgeEmber.md">ForgeEmber.md</a> · <a href="design/forge-ember/PLAN.md">PLAN.md</a></p>
 <h2 id="milestones">Milestones</h2>
 <table class="table">
 <thead>
@@ -210,6 +229,10 @@ dotnet run --project src/AfireStudio/AfireStudio.csproj
 <tr>
 <td><a href="gap-analysis.html">Gap analysis</a></td>
 <td>Afire, SastrugiUI, LightMapper, LightMediator gaps</td>
+</tr>
+<tr>
+<td><a href="design/forge-ember/">ForgeEmber mockups</a></td>
+<td>Studio look &amp; feel target (shell, controls, compare)</td>
 </tr>
 <tr>
 <td><a href="https://github.com/hoihky/AfireGame">Afire engine</a></td>
@@ -276,6 +299,10 @@ dotnet run --project src/AfireStudio/AfireStudio.csproj
                     
                     <li class="toc-h2">
                       <a href="#workspace-modes">Workspace modes</a>
+                    </li>
+                    
+                    <li class="toc-h2">
+                      <a href="#look-and-feel-forgeember">Look and feel — ForgeEmber</a>
                     </li>
                     
                     <li class="toc-h2">
