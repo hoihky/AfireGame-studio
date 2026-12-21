@@ -3,11 +3,13 @@
              xmlns:sastrugi="https://sastrugiui.dev"
              x:Class="AfireStudio.App"
              RequestedThemeVariant="Dark"
-             sastrugi:SastrugiThemeProperties.AccentOverride="#4FC3F7">
+             sastrugi:SastrugiThemeProperties.AccentOverride="#FF6A3D"
+             sastrugi:SastrugiThemeProperties.Density="Compact">
 
     <Application.Styles>
         <FluentTheme />
-        <StyleInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiTheme.axaml" />
-        <StyleInclude Source="avares://SastrugiUI.Data/Themes/SastrugiTheme.WithData.axaml" />
+        <!-- ForgeEmber (not default ContentFirstDark); data theme separate so WithData does not re-include LOB preset. -->
+        <StyleInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/Presets/ForgeEmber/ForgeEmber.axaml" />
+        <StyleInclude Source="avares://SastrugiUI.Data/Themes/SastrugiDataTheme.axaml" />
     </Application.Styles>
 </Application>

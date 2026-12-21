@@ -14,25 +14,28 @@
         Height="800"
         MinWidth="960"
         MinHeight="640"
-        Background="{DynamicResource SkyBackgroundBrush}"
-        FontFamily="{DynamicResource SkyFontFamilyUi}">
+        Background="{DynamicResource SastrugiBackgroundBrush}"
+        FontFamily="{DynamicResource SastrugiFontFamilyUi}"
+        Foreground="{DynamicResource SastrugiTextPrimaryBrush}">
 
     <DockPanel>
         <Border DockPanel.Dock="Top"
-                Background="{DynamicResource SkySurfaceBrush}"
-                BorderBrush="{DynamicResource SkyBorderBrush}"
+                Background="{DynamicResource SastrugiSurfaceBrush}"
+                BorderBrush="{DynamicResource SastrugiBorderBrush}"
                 BorderThickness="0,0,0,1"
-                Padding="12,8">
+                Padding="12,6">
             <Grid ColumnDefinitions="Auto,*,Auto">
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <TextBlock Text="Afire Studio"
                                FontWeight="SemiBold"
+                               FontSize="13"
                                VerticalAlignment="Center" />
                     <TextBlock Text="—"
-                               Foreground="{DynamicResource SkyTextSecondaryBrush}"
+                               Foreground="{DynamicResource SastrugiTextSecondaryBrush}"
                                VerticalAlignment="Center" />
                     <TextBlock Text="{Binding ProjectTitle}"
-                               Foreground="{DynamicResource SkyTextSecondaryBrush}"
+                               Foreground="{DynamicResource SastrugiTextSecondaryBrush}"
+                               FontSize="12"
                                VerticalAlignment="Center" />
                 </StackPanel>
 
@@ -40,20 +43,21 @@
                             Orientation="Horizontal"
                             HorizontalAlignment="Center"
                             Spacing="4">
-                    <Button Classes="sky"
+                    <Button Classes="sastrugi sastrugi-subtle"
                             Content="2D"
                             Click="OnWorkspace2DClick" />
-                    <Button Classes="sky"
+                    <Button Classes="sastrugi sastrugi-subtle"
                             Content="3D"
                             Click="OnWorkspace3DClick" />
                     <TextBlock Text="{Binding WorkspaceModeLabel}"
                                Margin="8,0,0,0"
                                VerticalAlignment="Center"
-                               Foreground="{DynamicResource SkyTextSecondaryBrush}" />
+                               FontSize="12"
+                               Foreground="{DynamicResource SastrugiTextSecondaryBrush}" />
                 </StackPanel>
 
                 <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
-                    <Button Classes="sky"
+                    <Button Classes="sastrugi"
                             Content="Open sample project"
                             Click="OnOpenSampleProjectClick" />
                 </StackPanel>
@@ -61,13 +65,13 @@
         </Border>
 
         <Border DockPanel.Dock="Bottom"
-                Background="{DynamicResource SkySurfaceBrush}"
-                BorderBrush="{DynamicResource SkyBorderBrush}"
+                Background="{DynamicResource SastrugiSurfaceBrush}"
+                BorderBrush="{DynamicResource SastrugiBorderBrush}"
                 BorderThickness="0,1,0,0"
-                Padding="12,6">
+                Padding="12,4">
             <TextBlock Text="{Binding StatusText}"
-                       FontSize="12"
-                       Foreground="{DynamicResource SkyTextSecondaryBrush}" />
+                       FontSize="11"
+                       Foreground="{DynamicResource SastrugiTextSecondaryBrush}" />
         </Border>
 
         <sastrugi:SastrugiDockManager x:Name="DockHost"

@@ -2,27 +2,29 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:AfireStudio.ViewModels"
              x:Class="AfireStudio.Views.Panels.AgentPanelView"
-             x:DataType="vm:AgentViewModel">
+             x:DataType="vm:AgentViewModel"
+             Background="{DynamicResource SastrugiSurfaceBrush}">
     <DockPanel Margin="8">
         <TextBlock DockPanel.Dock="Top"
                    Text="Agent"
                    FontWeight="SemiBold"
+                   FontSize="12"
                    Margin="0,0,0,8" />
 
         <StackPanel DockPanel.Dock="Bottom" Spacing="8" Margin="0,12,0,0">
             <TextBlock Text="{Binding JobStatusText}"
-                       FontSize="12"
-                       Foreground="{DynamicResource SkyTextSecondaryBrush}"
+                       FontSize="11"
+                       Foreground="{DynamicResource SastrugiTextSecondaryBrush}"
                        TextWrapping="Wrap" />
             <TextBlock Text="{Binding ActiveJobId, StringFormat='Job: {0}'}"
                        FontSize="11"
-                       Foreground="{DynamicResource SkyTextSecondaryBrush}" />
+                       Foreground="{DynamicResource SastrugiTextSecondaryBrush}" />
             <StackPanel Orientation="Horizontal" Spacing="8">
-                <Button Classes="sky"
+                <Button Classes="sastrugi"
                         Content="Accept"
                         IsEnabled="{Binding CanAcceptReject}"
                         Click="OnAcceptClick" />
-                <Button Classes="sky"
+                <Button Classes="sastrugi"
                         Content="Reject"
                         IsEnabled="{Binding CanAcceptReject}"
                         Click="OnRejectClick" />
@@ -31,20 +33,22 @@
 
         <StackPanel Spacing="8">
             <TextBlock Text="Modality"
-                       FontSize="12"
-                       Foreground="{DynamicResource SkyTextSecondaryBrush}" />
-            <ComboBox ItemsSource="{Binding AvailableModalities}"
+                       FontSize="11"
+                       Foreground="{DynamicResource SastrugiTextSecondaryBrush}" />
+            <ComboBox Classes="sastrugi"
+                      ItemsSource="{Binding AvailableModalities}"
                       SelectedItem="{Binding SelectedModality}"
                       HorizontalAlignment="Stretch" />
             <TextBlock Text="Prompt"
-                       FontSize="12"
-                       Foreground="{DynamicResource SkyTextSecondaryBrush}" />
-            <TextBox Text="{Binding Prompt}"
+                       FontSize="11"
+                       Foreground="{DynamicResource SastrugiTextSecondaryBrush}" />
+            <TextBox Classes="sastrugi"
+                     Text="{Binding Prompt}"
                      AcceptsReturn="True"
                      TextWrapping="Wrap"
                      MinHeight="96"
                      PlaceholderText="Describe the asset to generate…" />
-            <Button Classes="sky"
+            <Button Classes="sastrugi sastrugi-primary"
                     Content="Submit"
                     HorizontalAlignment="Stretch"
                     IsEnabled="{Binding !IsBusy}"

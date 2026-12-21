@@ -16,7 +16,7 @@ What each dependency provides versus what **Afire Studio** (2D + 3D Avalonia edi
 | Project | Fit | Critical gaps for 2D **and** 3D editor |
 |---------|-----|----------------------------------------|
 | **Afire** | Strong dual runtime: 2D sprites/tilemaps/physics + 3D forward PBR, skinning, terrain | No managed editor host API; `scripting/` missing locally; incomplete serialization; no `RenderTexture`; C++ `AfireEditor` not reusable from Avalonia |
-| **SastrugiUI** | Shell, grids, timeline, diagram | No dock workspace, property grid, 3D viewport chrome, gizmo toolbar icons |
+| **SastrugiUI** | Shell, dock, property grid, tree, timeline, diagram; **ForgeEmber** Studio theme | Asset thumbnail grid, gizmo toolbar icons, 3D viewport chrome polish |
 | **LightMapper** | Inspector/hierarchy DTO mapping | Assembly-local; no polymorphic component maps |
 | **LightMediator** | Commands, notifications, undo middleware | No built-in undo stack |
 
@@ -96,31 +96,31 @@ Afire's in-repo **AfireEditor** (`afire_editor/`, `AFIRE_BUILD_EDITOR`) is a **C
 
 | Control | 2D use | 3D use |
 |---------|--------|--------|
-| `SkyNavigationView` / `SkyTabView` | Scene tabs | Scene tabs |
-| `SkyVirtualDataGrid` | Asset list, console | Asset list, console |
+| `SastrugiDockManager` / document well | Hierarchy / Viewport / Inspector | Same |
+| `SastrugiPropertyGrid` | Component inspector | Same |
+| `SastrugiVirtualTreeView` | Hierarchy | Same |
+| `SastrugiVirtualDataGrid` | Asset list, console | Asset list, console |
 | `FilterEditor` | Asset search | Asset search |
 | `VideoTimeline` | Sprite animation | — (3D timeline TBD) |
 | `DiagramSurface` | Dialogue / AI graphs | AI FSM, level flow |
-| Theme system | Full editor chrome | Same |
+| **ForgeEmber** theme preset | Studio chrome (charcoal + ember) | Same |
 
 ### 2.2 Critical gaps
 
 | Gap | Editor need |
 |-----|-------------|
-| **Dock workspace** | Resizable Hierarchy / Viewport / Inspector |
-| **Property grid** | Transform, Material, Sprite, lights |
-| **Virtual tree view** | Deep hierarchies |
 | **Asset thumbnail grid** | Sprites + glTF previews |
 | **Toolbar / gizmo icons** | 2D brush, 3D translate/rotate |
-| **Color / gradient picker** | Materials, lights, sprite tint |
+| **Color / gradient picker polish** | Materials, lights, sprite tint |
+| **Visual polish follow-ups** | ForgeEmber already landed; deepen inspector templates / status bar |
 
 ### 2.3 SastrugiUI roadmap alignment
 
 | SastrugiUI phase | Afire Studio benefit |
 |-------------|---------------------|
 | Essentials: dialogs, nav shell | M0–M1 editor chrome |
-| `SkyPropertyGrid` | M3 inspector |
-| `SkyVirtualTreeView` | M3 hierarchy |
+| Dock + `SastrugiPropertyGrid` + `SastrugiVirtualTreeView` | **Present** — wire deeper inspector templates |
+| ForgeEmber preset | Studio look & feel (vs ContentFirstDark LOB) |
 | Data grid 2.0 | Asset browser at scale |
 
 ---

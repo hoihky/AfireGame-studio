@@ -2,18 +2,21 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:AfireStudio.ViewModels"
              x:Class="AfireStudio.Views.Panels.HierarchyPanelView"
-             x:DataType="vm:MainWindowViewModel">
+             x:DataType="vm:MainWindowViewModel"
+             Background="{DynamicResource SastrugiSurfaceBrush}">
     <DockPanel Margin="8">
         <TextBlock DockPanel.Dock="Top"
                    Text="Hierarchy"
                    FontWeight="SemiBold"
+                   FontSize="12"
                    Margin="0,0,0,8" />
-        <ListBox ItemsSource="{Binding HierarchyNodes}"
+        <ListBox Classes="sastrugi"
+                 ItemsSource="{Binding HierarchyNodes}"
                  SelectedValue="{Binding SelectedEntityId}"
                  SelectedValueBinding="{Binding Id}">
             <ListBox.ItemTemplate>
                 <DataTemplate>
-                    <TextBlock Text="{Binding Name}" />
+                    <TextBlock Text="{Binding Name}" FontSize="12" />
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
