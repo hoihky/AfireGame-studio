@@ -102,6 +102,17 @@ Use **2D / 3D** toolbar buttons to switch workspace mode. **Open sample project*
 
 Mode switches update the viewport controller, add-component menu filter, gizmo behavior, and new-scene templates — while sharing the same project file, hierarchy, undo stack, and asset browser.
 
+## Screenshots
+
+Live product captures from the Avalonia shell (ForgeEmber theme). More shots will land under `docs/screenshots/` as features ship.
+
+<div class="showcase-grid" aria-label="Afire Studio screenshots">
+  <figure class="showcase-card showcase-card-wide">
+    <img src="screenshots/screenshot-ide.png" alt="Afire Studio IDE — Hierarchy, Viewport, and Agent panels in ForgeEmber charcoal and ember chrome" width="1280" height="720" loading="lazy" decoding="async">
+    <figcaption><strong>Editor shell</strong> Docked Hierarchy, Viewport, and Agent (Mesh prompt) with 2D/3D workspace switch — ForgeEmber charcoal + ember accent.</figcaption>
+  </figure>
+</div>
+
 ## Look and feel — ForgeEmber
 
 Afire Studio opts into SastrugiUI’s **ForgeEmber** preset: charcoal IDE chrome (`#0E0E10`–`#24242C`), ember accent (`#FF6A3D`), compact density, and 6–10px control radii — not the consumer ContentFirstDark pills/purple Aurora look.
@@ -146,6 +157,7 @@ Full feature catalog and phased plan: [Development roadmap](roadmap.md).
 | [Architecture](architecture.md) | Solution layout, workspace mode flow, native host API |
 | [Development roadmap](roadmap.md) | Feature catalog, phases, milestones |
 | [Gap analysis](gap-analysis.md) | Afire, SastrugiUI, LightMapper, LightMediator gaps |
+| [Screenshots](screenshots/) | Live IDE captures |
 | [ForgeEmber mockups](design/forge-ember/) | Studio look &amp; feel target (shell, controls, compare) |
 | [Afire engine](https://github.com/hoihky/AfireGame) | C++23 Vulkan game engine |
 | [SastrugiUI](https://github.com/hoihky/SastrugiUI) | Avalonia UI library used by the editor shell |

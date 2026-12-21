@@ -27,6 +27,7 @@
         <a href="#overview">Overview</a>
         <a href="#quick-start">Quick start</a>
         <a href="#architecture">Architecture</a>
+        <a href="#screenshots">Screenshots</a>
         <a href="#look-and-feel-forgeember">Look &amp; feel</a>
         <a href="#docs">Docs</a>
         {{ else }}
